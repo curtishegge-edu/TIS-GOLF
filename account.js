@@ -15,15 +15,22 @@ async function connectAccount(){
    try{if(user)await authSdk.signOut(auth);else await authSdk.signInWithPopup(auth,new authSdk.GoogleAuthProvider())}
    catch{statusLine.textContent='Sign-in change did not finish. Check the browser popup setting and try again.'}
   };
-  practiceOwner=user?user.uid:'guest';attempts=user?[]:guest;saveAttempt=guestSave;resetAccountView();
+  cloudPractice=[];sendPractice=null;practiceOwner=user?user.uid:'guest';attempts=user?[]:guest;saveAttempt=guestSave;resetAccountView();
   if(!user)return;
   const epoch=accountEpoch,collection=dbSdk.collection(db,'learners',user.uid,'attempts');
   saveAttempt=record=>dbSdk.setDoc(dbSdk.doc(collection,record.id),record);
-  unsubscribe=dbSdk.onSnapshot(collection,snapshot=>{
+  const records=dbSdk.collection(db,'learners',user.uid,'practice');
+  sendPractice=row=>dbSdk.setDoc(dbSdk.doc(records,row.id),row);
+  const stopPractice=dbSdk.onSnapshot(records,snapshot=>{
+   if(epoch!==accountEpoch)return;cloudPractice=snapshot.docs.map(d=>d.data());
+   const [r,,key]=locationState();drawJournal(document.querySelector('#journal'),r);drawJournal(document.querySelector('#entries'),r,key);
+  },()=>{if(epoch===accountEpoch)statusLine.textContent='Practice history is available on this device. Cloud practice sync is unavailable.'});
+  const stopQuiz=dbSdk.onSnapshot(collection,snapshot=>{
    if(epoch!==accountEpoch)return;
    attempts=snapshot.docs.map(d=>d.data());
    if(locationState()[1]===null)render();
   },()=>{if(epoch===accountEpoch)statusLine.textContent='Cloud history could not load. Check your connection or contact the course administrator.'});
+  unsubscribe=()=>{stopPractice();stopQuiz()};
  });
 }
 if(window.golfFirebaseConfig)connectAccount().catch(()=>{statusLine.textContent='Google sign-in is unavailable. Guest practice is available on this browser.'});

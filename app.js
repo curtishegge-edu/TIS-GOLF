@@ -28,11 +28,11 @@ function render(){
    '</small><div>' + outlines[id] + '</div></a>'
  ).join('');
  const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
- main.insertAdjacentHTML('beforeend', '<h1>Your course</h1>'+fieldLink(r,destinations[r],starts[r])+'<h2>Course sections</h2><div class="grid">' + cards + '</div>' + progress);
+ main.insertAdjacentHTML('beforeend', '<h1>Your course</h1>'+fieldLink(r,destinations[r],starts[r])+'<h2>What are you practising today?</h2><nav class="field-links"><a class="card" href="'+route(r,2)+'">Mental game</a>'+skillSlugs.map((key,i)=>fieldLink(r,key,technique[i][0])).join('')+'</nav><h2>Course sections</h2><div class="grid">' + cards + '</div>' + progress+'<article><h2>My practice</h2><ul id="journal"></ul></article>');drawJournal(document.querySelector('#journal'),r);
  return;
  }
+ if(key){main.insertAdjacentHTML('beforeend','<p><a href="'+route(r,s)+'">'+sections[s]+'</a></p>');if(fieldPage(r,s,key))return}
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
- if(key&&fieldPage(r,s,key))return;
  main.insertAdjacentHTML('beforeend',fieldMenu(r,s));
  const paragraph=(title,body)=>'<h3>'+title+'</h3><p>'+body+'</p>';
  const opening=paragraph(...profileReadings[s][r]);
@@ -49,6 +49,7 @@ function render(){
  (s===2?paragraph('Practice game',skills[0][r+1]):'')+
  '<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  }
+ if(s===fitnessId)document.querySelector('#quiz').previousElementSibling.previousElementSibling.insertAdjacentHTML('beforebegin',warmup);
  showQuiz(r,s);
  const next=sectionOrder[sectionOrder.indexOf(s)+1];
  if(next!==undefined)main.insertAdjacentHTML('beforeend','<p><a class="link" href="'+route(r,next)+'">Next · '+sections[next]+' →</a></p>');

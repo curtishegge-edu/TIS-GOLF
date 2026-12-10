@@ -1,6 +1,18 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
+  match /learners/{uid}/practice/{entry} {
+   allow read: if request.auth != null && request.auth.uid == uid;
+   allow create: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['id','time','profile','topic','task','conditions','hits','total'])
+    && request.resource.data.id == entry && request.resource.data.time is int
+    && request.resource.data.profile in [0,1,2,3,4]
+    && request.resource.data.topic is string && request.resource.data.topic.size() <= 32
+    && request.resource.data.task is string && request.resource.data.task.size() <= 160
+    && request.resource.data.conditions is string && request.resource.data.conditions.size() <= 100
+    && request.resource.data.hits is int && request.resource.data.total is int
+    && request.resource.data.hits >= 0 && request.resource.data.total >= request.resource.data.hits;
+  }
   match /learners/{uid}/attempts/{attempt} {
    allow read: if request.auth != null && request.auth.uid == uid;
    allow create: if request.auth != null && request.auth.uid == uid

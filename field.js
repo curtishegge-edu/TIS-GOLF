@@ -34,33 +34,25 @@ const plans={
  'Three-hole playing lesson':['Choose a tee and a playable target together.','Play three shortened holes if time and course access allow.','Review one decision from each hole and choose the next practice target.']
 };
 function planPage(){
- return '<h2>Practice planner</h2><form id="planner">'+[['Session',Object.keys(plans)],['Minutes',[15,30,60]],['Players',[1,2,3,4,5,6]],['Space',['Two range bays','One range bay','Practice green','Indoor space','On course']]].map(([label,items],i)=>'<label>'+label+' <select name="p'+i+'">'+items.map(x=>'<option '+(i===2&&x===6?'selected':'')+'>'+x+'</option>').join('')+'</select></label> ').join('')+'</form><article id="plan"></article><button id="printPlan">Print practice plan</button><details><summary>Team practice pilot</summary><p>Give six players one printed plan. Time the first rotation. Ask each player to explain the target, repeat the activity independently and name one on-course use. Record where players waited or needed a second explanation, then revise that station before the next practice.</p></details>';
+ return '<h1>Practice planner</h1><form id="planner">'+[['Session',Object.keys(plans)],['Minutes',[15,30,60]],['Players',[1,2,3,4,5,6]],['Space',['Two range bays','One range bay','Practice green','Indoor space','On course']]].map(([label,items],i)=>'<label>'+label+' <select name="p'+i+'">'+items.map(x=>'<option '+(i===2&&x===6?'selected':'')+'>'+x+'</option>').join('')+'</select></label> ').join('')+'</form><article id="plan"></article><button id="printPlan">Print practice plan</button><details><summary>Team practice pilot</summary><p>Give six players one printed plan. Time the first rotation. Ask each player to explain the target, repeat the activity independently and name one on-course use. Record where players waited or needed a second explanation, then revise that station before the next practice.</p></details>';
 }
 function bindPlan(){
  const form=document.querySelector('#planner');
  function draw(){const [session,duration,n,space]=Array.from(form.elements,x=>x.value);
  const a=Number(duration)/5,b=3*a,group=Number(n),bays=space==='Two range bays'?2:1;
- const range=space.includes('bay'), steps=plans[session];
+ const range=space.includes('bay'), steps=[...plans[session]];
+ if(session==='Three-hole playing lesson'&&Number(duration)<60)steps[1]=Number(duration)===15?'Rehearse one tee decision: pick a target, name the likely miss and play one shot each if the course is clear.':'Play one shortened hole if time permits. Otherwise rehearse the tee and approach decisions.';
+ if(session==='Three-hole playing lesson'&&Number(duration)<60)steps[2]='Review that decision and choose one shot to practise.';
  const compatible=session==='Three-hole playing lesson'?space==='On course':session==='Wet-weather indoor practice'?space==='Indoor space':session==='Short game'?space==='Practice green':session==='First range practice'?range:true;
- document.querySelector('#plan').innerHTML='<h3>'+session+'</h3><p>'+duration+' minutes · '+n+' players · '+space+'</p><p>'+(!compatible?'Change the space to suit this session, or rehearse the decisions without hitting balls. ': '')+(range?'Use '+Math.min(group,bays)+' hitting bay(s), one hitter per bay. Waiting partners observe from behind the safety line. Rotate after three balls.':'Mark a waiting area and rotate player, observer and scorer roles. Only swing where the facility permits it.')+'</p><p>Equipment: balls, suitable clubs, flat markers and a scorecard.</p><ol>'+steps.map((x,i)=>'<li><strong>'+[a,b,a][i]+' min</strong> · '+x+'</li>').join('')+'</ol><p>Coach cue: “Show me your target.” Make it easier by widening the target. Add challenge by changing the target between shots. Finish by naming one choice to use on the next hole.</p>';}
+ document.querySelector('#plan').innerHTML='<h3>'+(session==='Three-hole playing lesson'&&Number(duration)<60?'One-hole decision practice':session)+'</h3><p>'+duration+' minutes · '+n+' players · '+space+'</p><p>'+(!compatible?'Change the space to suit this session, or rehearse the decisions without hitting balls. ': '')+(range?rotation(group,bays):'Mark a waiting area and rotate player, observer and scorer roles. Only swing where the facility permits it.')+'</p><p>Equipment: balls, suitable clubs, flat markers and a scorecard.</p><ol>'+steps.map((x,i)=>'<li><strong>'+[a,b,a][i]+' min</strong> · '+x+'</li>').join('')+'</ol><p>Coach cue: “Show me your target.” Make it easier by widening the target. Add challenge by changing the target between shots. Finish by naming one choice to use on the next hole.</p>';}
  form.elements.p0.onchange=()=>{form.elements.p3.value={'First range practice':'Two range bays','Short game':'Practice green','Wet-weather indoor practice':'Indoor space','Pre-round warm-up':'Two range bays','Three-hole playing lesson':'On course'}[form.elements.p0.value]};form.onchange=draw;draw();document.querySelector('#printPlan').onclick=()=>window.print();
 }
 let practiceOwner='guest';
-function practiceLog(r,key){
- const label=['Players meeting the station goal','Shots reaching your target','Shots inside your target','Shots inside your planned dispersion','Encouraging check-ins completed'][r];
- return '<details><summary>Record a practice result</summary><p>Saved on this device for this profile. Repeat the same task and distance to compare sessions.</p><form id="practice"><label>Task, distance and target <input name="task" required maxlength="100"></label><label>'+label+' <input type="number" name="hits" min="0" required></label><label>Total attempts <input type="number" name="total" min="1" required></label><button>Save practice</button></form><ul id="entries"></ul></details>';
-}
-function bindLog(r,key){
- const form=document.querySelector('#practice'),list=document.querySelector('#entries'),storeKey='tis.practice.'+practiceOwner+'.'+r+'.'+key;
- let rows=[];try{rows=JSON.parse(localStorage.getItem(storeKey)||'[]')}catch{}
- function draw(){list.replaceChildren();for(const row of rows.slice(-10).reverse()){const li=document.createElement('li');li.textContent=row;list.append(li)}}
- draw();form.onsubmit=e=>{e.preventDefault();const {hits,total,task}=form.elements;if(+hits.value>+total.value){hits.setCustomValidity('Successes cannot exceed attempts');hits.reportValidity();hits.setCustomValidity('');return}const next=[...rows,new Date().toLocaleDateString()+' · '+task.value+' · '+hits.value+'/'+total.value];try{localStorage.setItem(storeKey,JSON.stringify(next));rows=next;draw();form.reset()}catch{statusLine.textContent='This browser could not save the practice result.'}};
-}
 function fieldPage(r,s,key){
  const i=skillSlugs.indexOf(key),g=guides[key];
  if(!g&&i<0&&key!=='plans')return false;
- const lesson=i>=0?'<h2>'+technique[i][0]+'</h2><p>'+shotInstruction[i][r]+'</p>'+skillVisual(i)+'<h3>At practice</h3><p>'+skills[i+1][r+1]+'</p>':key==='plans'?planPage():'<h2>'+g[0]+'</h2><p>'+g[1]+'</p><h3>'+g[2]+'</h3><p>'+g[3]+'</p>'+'<h3>Try it as a '+roles[r].toLowerCase()+'</h3><p>'+guideTasks[key][r]+'</p>'+(g[5]?'<p><a href="'+g[5]+'">'+g[4]+'</a></p>':'');
- main.insertAdjacentHTML('beforeend',lesson+practiceLog(r,key)+'<p><a href="'+route(r,s)+'">Open '+sections[s]+' lesson and quiz →</a></p>');bindLog(r,key);if(key==='plans')bindPlan();return true;
+ const lesson=i>=0?'<h1>'+technique[i][0]+'</h1><p>'+shotInstruction[i][r]+'</p>'+skillVisual(i)+'<h3>At practice</h3><p>'+skills[i+1][r+1]+'</p>':key==='plans'?planPage():'<h1>'+g[0]+'</h1><p>'+g[1]+'</p><h3>'+g[2]+'</h3><p>'+g[3]+'</p>'+'<h3>Try it as a '+roles[r].toLowerCase()+'</h3><p>'+guideTasks[key][r]+'</p>'+(g[5]?'<p><a href="'+g[5]+'">'+g[4]+'</a></p>':'');
+ main.insertAdjacentHTML('beforeend',lesson+supplemental(r,key)+practiceLog(r,key)+'<p><a href="'+route(r,s)+'">Open '+sections[s]+' lesson and quiz →</a></p>');bindLog(r,key);if(key==='plans')bindPlan();return true;
 }
 function skillVisual(i){
  const drawings=[
