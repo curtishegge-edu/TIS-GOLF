@@ -1,6 +1,6 @@
 const roles = ['New Coach','New Player','Intermediate Player','Advanced Player','Parent'];
 const sections = ['Introduction','Developing Team Values','Mental Game of Golf','Scoring','On-Course Progression','Games to Lower Stress','Resources','Conclusion'];
-const outlines = ['Welcome, golf history and your first challenge.','Team culture, the Golf Launchpad, team selection and working with families.','Choose a target, reset after a mistake and prepare for the next shot.','Counting strokes, recording holes and understanding competition formats.','Scoreboard, putting, shots around the green, the scoring zone, iron swing and driver swing.','Partner challenges, personal bests and adjusting difficulty.','Rules, coaching references and practice resources.','A practical challenge and reflection for your next session.'];
+const outlines = ['Welcome, golf history and your first challenge.','Team culture, the first team practice, team selection and working with families.','Choose a target, reset after a mistake and prepare for the next shot.','Counting strokes, recording holes and understanding competition formats.','Scoreboard, putting, shots around the green, the scoring zone, iron swing and driver swing.','Partner challenges, personal bests and adjusting difficulty.','Rules, coaching references and practice resources.','A practical challenge and reflection for your next session.'];
 const sources = {
  rules:['The R&A · Rule 1','https://www.randa.org/rog/the-rules-of-golf/rule-1'],
  score:['The R&A · Rule 3','https://www.randa.org/rog/the-rules-of-golf/rule-3'],
