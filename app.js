@@ -16,7 +16,7 @@ function locationState(){
 const links=keys=>keys.map(k=>'<a href="'+sources[k][1]+'">'+sources[k][0]+'</a>').join(' · ');
 function render(){
  const [r,s]=locationState();
- if(r===null){ main.innerHTML='<h1>Who are you learning as?</h1><div class="grid">'+roles.map((name,i)=>'<a class="card" href="'+route(i)+'"><strong>'+name+'</strong><small>'+['Plan a practice and give feedback','Learn your first shots','Build consistency','Make competitive decisions','Support your junior golfer'][i]+'</small></a>').join('')+'</div>';return; }
+ if(r===null){ main.innerHTML='<section class="course-intro"><img class="team-mark" src="golf-team.webp" alt="TIS Golf team"><div><h1>TIS Golf Training Course</h1><p>Learn how to play a hole, practise your shots and keep score. Coaches and families can follow their own lessons to support junior golfers on the range and on the course.</p><div class="athletics-credit"><img src="tigers-athletics.webp" alt=""><span>Part of TIS Tigers Athletics</span></div></div></section><h2>Who are you learning as?</h2><div class="grid">'+roles.map((name,i)=>'<a class="card" href="'+route(i)+'"><strong>'+name+'</strong><small>'+['Plan a practice and give feedback','Learn your first shots','Build consistency','Make competitive decisions','Support your junior golfer'][i]+'</small></a>').join('')+'</div>';return; }
  const history=attempts.filter(a=>a.profile===r).sort((a,b)=>b.time-a.time);
  const completed=new Set(history.map(a=>a.section));
  main.innerHTML='<div class="bar"><a href="'+(s===null?'#':route(r))+'">'+(s===null?'All profiles':'← Course sections')+'</a><label>Learning as <select id="profile">'+roles.map((x,i)=>'<option value="'+i+'" '+(i===r?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
