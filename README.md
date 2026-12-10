@@ -1,5 +1,5 @@
 # School Golf Club
-Open index.html to preview the site. No build step is required. Eight sections include 40 learner-specific lessons and 200 quiz items. The school scenarios and success targets are practice adaptations. Each completed quiz counts once toward progress for that profile, regardless of score. Retries add to history. Scores are for practice and are calculated in the browser.
+Open index.html to preview the site. No build step is required. Nine sections include 45 learner-specific lessons and 225 quiz items. Golf Fitness uses section ID 8 and appears before Resources. The school scenarios and success targets are practice adaptations. Each completed quiz counts once toward progress for that profile, regardless of score. Retries add to history. Scores are for practice and are calculated in the browser.
 
 ## GitHub Pages
 1. Create a new repository. Upload the extracted files to the top level, with index.html at the root, and commit to main.

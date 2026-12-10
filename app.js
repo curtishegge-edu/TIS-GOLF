@@ -10,7 +10,7 @@ let attempts=guest, saveAttempt=async record=>{
 const sessionResults=new Map(), drafts=new Map();
 const route=(r,s)=>'#/'+r+(s===undefined?'':'/'+s);
 function locationState(){
-  const match=location.hash.match(/^#\/([0-4])(?:\/([0-7]))?$/);
+  const match=location.hash.match(/^#\/([0-4])(?:\/([0-8]))?$/);
   return match?[Number(match[1]),match[2]===undefined?null:Number(match[2])]:[null,null];
 }
 const links=keys=>keys.map(k=>'<a href="'+sources[k][1]+'">'+sources[k][0]+'</a>').join(' · ');
@@ -22,7 +22,7 @@ function render(){
  main.innerHTML='<div class="bar"><a href="'+(s===null?'#':route(r))+'">'+(s===null?'All profiles':'← Course sections')+'</a><label>Learning as <select id="profile">'+roles.map((x,i)=>'<option value="'+i+'" '+(i===r?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
  main.querySelector('select').onchange=e=>location.hash=route(e.target.value,s===null?undefined:s);
  if(s===null){
- main.insertAdjacentHTML('beforeend','<h1>Your course</h1><article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="8" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article><div class="grid">'+sections.map((x,i)=>'<a class="card" href="'+route(r,i)+'"><small>Section '+(i+1)+' · '+(completed.has(i)?'Completed':'Lesson and quiz')+'</small><strong>'+x+'</strong>'+outlines[i]+'</a>').join('')+'</div>');return;
+ main.insertAdjacentHTML('beforeend','<h1>Your course</h1><article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article><div class="grid">'+sectionOrder.map((i,position)=>'<a class="card" href="'+route(r,i)+'"><small>Section '+(position+1)+' · '+(completed.has(i)?'Completed':'Lesson and quiz')+'</small><strong>'+sections[i]+'</strong>'+outlines[i]+'</a>').join('')+'</div>');return;
  }
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
  if(s===0){
@@ -40,7 +40,8 @@ function render(){
  '<h2>At team practice</h2>'+decisions+'<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  }
  showQuiz(r,s);
- if(s<7)main.insertAdjacentHTML('beforeend','<p><a class="link" href="'+route(r,s+1)+'">Next · '+sections[s+1]+' →</a></p>');
+ const next=sectionOrder[sectionOrder.indexOf(s)+1];
+ if(next!==undefined)main.insertAdjacentHTML('beforeend','<p><a class="link" href="'+route(r,next)+'">Next · '+sections[next]+' →</a></p>');
 }
 function sectionQuestions(role,section){
  if(section===0)return quizzes[role];
