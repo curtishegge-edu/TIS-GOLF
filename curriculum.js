@@ -36,8 +36,9 @@ const technique = [
 ['Iron swing','An iron approach needs enough carry to reach its landing area. Carry is the distance to the first bounce. Aim the face at a window, set your feet comfortably, turn back and swing through to a balanced finish. From grass, look for ball contact before the turf. On a mat, watch flight and first landing because the mat can hide heavy contact.'],
 ['Driver swing','On a longer hole you might choose a driver for your tee shot. Pick two existing range markers as a fairway. Set up with the ball forward in your stance, make a balanced turn and finish under control. Record the start direction and finish side separately. Use the pattern across several shots when choosing your next aim point.']
 ];
-const referencesBySection=[[],['values','parents','rules'],['values','strategy'],['score'],['drills','practice','strategy'],['junior','drills'],['rules','score','junior','parents'],['values','strategy','junior']];
+const referencesBySection=[[],['values','parents','rules'],['values','strategy'],['score'],['drills','practice','strategy','contact'],['junior','drills'],['rules','score','junior','parents'],['values','strategy','junior']];
 Object.assign(sources,{
+ contact:['PGA of America · Ball-first contact and low-point drills','https://www.pga.com/story/pga-coach-shares-4-easy-golf-drills-to-improve-your-swing'],
  values:['First Tee · School programme outcomes','https://firsttee.org/wp-content/uploads/2016/07/HealthyHabits-CoreValues-GolfSkillsOutcomes.pdf'],
  parents:['First Tee · Parent guide','https://firsttee.org/wp-content/uploads/2025/01/2024-Parents-Guide-Final.pdf'],
  drills:['PGA of America · Driving, chipping and putting drills','https://www.pga.com/story/3-fun-drills-to-dial-in-your-driving-chipping-and-putting'],

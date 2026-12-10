@@ -32,17 +32,18 @@ function render(){
  return;
  }
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
+ const paragraph=(title,body)=>'<h3>'+title+'</h3><p>'+body+'</p>';
+ const opening=paragraph(...profileReadings[s][r]);
  if(s===0){
  const l=lessons[r];
- main.insertAdjacentHTML('beforeend','<p class="lead">'+l[0]+'</p><h2>From tee to green</h2><p>A hole normally starts in the teeing area and ends when the ball drops into the cup on the putting green. A round can be 18 holes or fewer. In regular stroke play you add strokes made and penalty strokes (Rules 1.1 and 3.1a).</p><p>In 1457 Scotland’s Parliament banned golf and football to encourage archery practice. That law is the earliest known written mention of golf in Scotland. In 1744 golfers in Leith recorded 13 articles for competition. Other clubs later adapted them.</p><h2>Follow a ball around a hole</h2><p>The fairway is the shorter grass along the main route. Rough is longer grass beside it. A bunker is a specially prepared area of sand. As you walk a hole, notice how each surface changes the next task. A ball on the green can roll all the way to the cup. A ball outside the green may need a short flight before it rolls. At the driving range you can repeat one type of shot. On the course you play the next shot from the situation the previous one created.</p><h2>Your lesson</h2><p>'+l[1]+'</p><h3>At school practice</h3><p>'+l[2]+'</p><article><h3>'+l[3]+'</h3><p>'+l[4]+'</p></article><p>'+links(['rules','score','history','articles',r===2||r===3?'strategy':'junior'])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
+ main.insertAdjacentHTML('beforeend','<p class="lead">'+l[0]+'</p>'+opening+'<details><summary>A short history of golf</summary><p>A Scottish law from 1457 gives us an early written record of golf. In 1744 golfers in Leith recorded 13 articles for competition. Today players use the Rules of Golf published by The R&amp;A and USGA.</p></details><h2>Your lesson</h2><p>'+l[1]+'</p><h3>At school practice</h3><p>'+l[2]+'</p><article><h3>'+l[3]+'</h3><p>'+l[4]+'</p></article><p>'+links(['rules','score','history','articles',r===2||r===3?'strategy':'junior'])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  } else {
  const lesson=workshops[s][r];
- const paragraph=(title,body)=>'<h3>'+title+'</h3><p>'+body+'</p>';
- const fundamentals=readings[s].map(([title,body])=>paragraph(title,body)).join('');
+ const resource=s===6?'<article>'+paragraph(...resourceCards[r])+'</article>':'';
  const flightDiagram='<figure aria-label="Chip shot diagram"><svg viewBox="0 0 400 115" width="100%" style="max-width:550px" role="img" aria-label="Side view: the chip flies to its first bounce, then rolls along the green to a finish zone"><rect x="294" y="65" width="90" height="25" fill="#f7dfe0"/><path d="M15 90 H385" stroke="#222"/><path d="M24 86 Q96 0 167 86" fill="none" stroke="#c1282e" stroke-width="3"/><path d="M167 86 H337" stroke="#222" stroke-width="3" stroke-dasharray="6 4"/><circle cx="167" cy="86" r="4" fill="#c1282e"/><text x="50" y="37">Flight</text><text x="190" y="76">Rollout</text><text x="126" y="110">First bounce</text><text x="312" y="58">Finish</text></svg><figcaption>For a chip, choose both a first-bounce spot and a finish zone. The example shows the two parts of the shot. Distances vary with the club and surface.</figcaption></figure>';
- const stations=s===4?technique.map(([title,body],i)=>'<article>'+paragraph(title,body)+(i===1?flightDiagram:'')+paragraph(['Try this with your group','Your first practice game','Work on consistency','Put it to the test','Try this with your child'][r],skills[i+1][r+1])+'</article>').join(''):'';
+ const stations=s===4?technique.map(([title],i)=>'<article>'+paragraph(title,shotInstruction[i][r])+(i===1?flightDiagram:'')+paragraph(['Try this with your group','Your first practice game','Work on consistency','Put it to the test','Try this with your child'][r],skills[i+1][r+1])+'</article>').join(''):'';
  const decisions=lesson.cases.map(([scene,action,why])=>paragraph(scene,action+'. '+why)).join('');
- main.insertAdjacentHTML('beforeend','<p class="lead">'+lesson.goal+'</p>'+fundamentals+stations+
+ main.insertAdjacentHTML('beforeend','<p class="lead">'+lesson.goal+'</p>'+opening+resource+stations+
  (s===2?paragraph('Practice game',skills[0][r+1]):'')+
  '<h2>At team practice</h2>'+decisions+'<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  }
@@ -54,7 +55,7 @@ function sectionQuestions(role,section){
  if(section===0)return quizzes[role];
  const cases=workshops[section][role].cases;
  return cases.map(([scene,correct,explanation],i)=>{
-   const alternatives=[1,2,3].map(offset=>cases[(i+offset)%cases.length][1]);
+   const alternatives=[...quizAlternatives[section][role][i]];
    const answerIndex=(section+role+i)%4;
    alternatives.splice(answerIndex,0,correct);
    return [scene,alternatives,answerIndex,explanation];
