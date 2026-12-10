@@ -2,39 +2,39 @@
 const readings = [
 [],
 [
-['Turn a team value into a behaviour','“Respect” is hard to see from across a practice green. Waiting behind the marker until a teammate finishes is easy to see. Ask a pair to act out a typical situation twice. In the first version someone interrupts the shot. In the second, everyone agrees where to stand and when to speak. Invite the group to explain what changed.'],
-['The golf launchpad','Start the season with a short conversation and a low-pressure activity. Find out who has played before, who can explain a safe turn, who needs equipment and what each student wants to learn. Record a starting observation that you can revisit. A launchpad is our school practice activity. Its purpose is to help everyone enter the programme.'],
-['Picking a team and involving families','A practice group may include everyone while an event has limited entries. Before a trial, communicate the available places, criteria, dates and who makes the decision. A sample school rubric might consider recent play, safe participation and how a player supports a group. Use the published criteria consistently. Give every player a next practice goal.']
+['What does respect look like on the green?','“Respect” is hard to see from across a practice green. Waiting behind the marker until a teammate finishes is easy to see. Ask a pair to act out a typical situation twice. In the first version someone interrupts the shot. In the second, everyone agrees where to stand and when to speak. Invite the group to explain what changed.'],
+['The Golf Launchpad: your first team practice','Start the season with a short conversation and a low-pressure activity. Find out who has played before, who can explain a safe turn, who needs equipment and what each student wants to learn. Record a starting observation that you can revisit. At the next practice, ask each player how they’re getting on with the goal they chose.'],
+['Picking a team and involving families','A practice group may include everyone while an event has limited entries. Before practice, tell families how many places are available for the event, how you’ll choose the team and when they’ll hear from you. A sample school rubric might consider recent play, safe participation and how a player supports a group. Use the published criteria consistently. Give every player a next practice goal.']
 ],[
-['Prepare, play, reset','Before a stroke, gather the information that matters: distance, the way the ball sits, the intended target and room for a miss. Pick one picture of the shot. Step in and play when ready. Afterwards describe what happened in ordinary words. “Started on line and finished short” gives you something you can use on the next attempt.'],
-['Practise the difficult moment','A reset is most useful between a mistake and the next decision. Step clear of the hitting area, take an easy breath and name the next target. Pair an emotional cue with an action you control. If you feel rushed, look at your target again. In practice, a partner can watch for the action even when the ball finishes badly.'],
-['Measure the routine','Keep two columns for a short set: routine completed, and ball result. A holed putt can follow a rushed routine. A well-planned putt can miss. Look across several attempts before changing your approach. When the target or wind changes, take a fresh look before committing.']
+['Before and after the shot','Before a stroke, gather the information that matters: distance, the lie (how the ball sits), the intended target and room for a miss. Pick one picture of the shot. Step in and play when ready. Afterwards describe what happened in ordinary words. “Started on line and finished short” gives you something you can use on the next attempt.'],
+['What do you do after a bad shot?','A reset is most useful between a mistake and the next decision. Step clear of the hitting area, take an easy breath and name the next target. Pair an emotional cue with an action you control. If you feel rushed, look at your target again. In practice, a partner can watch for the action even when the ball finishes badly.'],
+['Did you stick to your routine?','Keep two columns for a short set: routine completed, and ball result. A holed putt can follow a rushed routine. A well-planned putt can miss. Look across several attempts before changing your approach. When the target or wind changes, take a fresh look before committing.']
 ],[
-['Rebuild a hole','Picture a tee shot, an iron to the green, a long putt that stops short and a final tap into the cup. That is four strokes. With one applicable penalty stroke the gross score would be five. Gross means the score before any handicap adjustment. Par is the reference score for the hole. On a par four, three is a birdie, four a par and five a bogey.'],
-['Read the competition format','In regular stroke play the total across holes matters (Rule 3.3). Scores of five, four and six give a total of fifteen. In singles match play compare the two scores on each hole (Rule 3.2). If you take six against four you lose one hole. The two-stroke margin does not carry to the next hole. These examples use gross scores without handicaps.'],
+['How many strokes did you take?','Picture a tee shot, an iron to the green, a long putt that stops short and a tap-in. That is four strokes. If you also incurred one penalty stroke on that hole, write down five. Gross means the score before any handicap adjustment. Par is the reference score for the hole. On a par four, three is a birdie, four a par and five a bogey.'],
+['Read the competition format','In regular stroke play the total across holes matters (Rule 3.3). Scores of five, four and six give a total of fifteen. In singles match play, you and your opponent compare scores one hole at a time (Rule 3.2). If you take six against four you lose one hole. The two-stroke margin does not carry to the next hole. These examples use gross scores without handicaps.'],
 ['Check the card','In regular stroke play the marker records hole scores. After the round, player and marker certify the hole scores and the player returns the card to the Committee under Rule 3.3b. Resolve discrepancies before returning it. Ask each player to describe the shots in sequence. Bring unresolved rules questions to the Committee. A practice-game point belongs in a separate column.']
 ],[
-['Build a hole backwards','Begin close enough to roll a ball into the cup. Move just outside the green to add a chip. Start farther back to introduce an approach, then a tee shot. At each new start, play through to the finish. The scoreboard shows where strokes accumulate. A long drive is only useful if the next shot is playable.'],
+['Start at the cup and work back to the tee','Begin close enough to roll a ball into the cup. Move just outside the green to add a chip. For the next hole, start far enough back to hit an approach shot. Finally, play from the tee. At each new start, play through to the finish. Your scorecard can show where you picked up extra strokes. A long drive is only useful if the next shot is playable.'],
 ['Scoreboard and scoring zone','For this school exercise, the scoring zone is a distance from which you can realistically finish in three strokes. Choose a short start and play three balls separately to completion. Record the start, first landing, final position and strokes to finish for each. Move back when two of three finish in three or fewer. Shorten the start if no ball reaches the green. This is a practice benchmark.']
 ],[
 ['Build a game that is worth repeating','Choose a single skill, a target and a scoring method everyone can explain. A broad finish zone rewards pace. A narrow gate rewards starting direction. Changing both at once makes the result difficult to interpret. Start with an achievable task and invite players to select a harder start when ready.'],
 ['Partner games and personal bests','In a cooperative ladder, each partner plays three balls. Award the pair a point whenever a ball stops in the zone. Both get the same number of turns. In a personal-best game, repeat one set with the same distance, surface and target. Compare the new score with your own first set. Use a different column if the challenge changes.'],
-['Adjust the pressure','A clock, a crowd and a public leaderboard all change how practice feels. Introduce one pressure at a time. Following two empty rounds, offer a wider zone or a closer start. When play becomes too easy, narrow the zone or change the start. Ask players what they learned before announcing the points.']
+['Adjust the pressure','A clock, a crowd and a public leaderboard all change how practice feels. Introduce one pressure at a time. If neither partner scores in two rounds, offer a wider zone or a closer start. When play becomes too easy, narrow the zone or change the start. Ask players what they learned before announcing the points.']
 ],[
 ['Choose the source that answers the question','A rule number tells you how the official game works. An event notice tells you where to register, when to arrive and which spectator areas are in use. A coaching article suggests something to try. A practice log tells you what happened to one player under recorded conditions. These sources answer different questions.'],
 ['Use a scorecard and a practice log','A scorecard records the result of each hole. A practice log can be more detailed. Record the date, start distance, target size, number of attempts and number successful. “Four of six inside one metre from six metres” gives the next session a setup to repeat. Add one observation in plain language.'],
 ['Build a small reference kit','Bookmark the current Rules of Golf, the organiser’s event notice and one instruction source connected to your practice goal. Before relying on an old screenshot, check the event name and date. Bring conflicting event information to the organiser. Keep a brief note of the answer so teammates receive consistent information.']
 ],[
-['Transfer practice to a hole','Choose a short practice hole. Before playing, predict the first target and the most likely difficult next shot. Play it out, count every stroke and describe one decision while you can still remember it. A useful reflection names the situation, the action and its effect.'],
-['Choose the next practice','Look at two or three recent examples. Decide whether the problem began with the target choice, the strike or the next shot. Select one achievable task and give it a start distance, attempt count and finish criterion. Keep the first set as your baseline.'],
-['Return and review','Repeat the task under similar conditions before increasing difficulty. Then test it with one ball on a different hole. A better drill score is encouraging. A better decision on the course shows how practice transferred. Schedule a review and decide what evidence would justify keeping or changing the plan.']
+['Take your practice onto the course','Choose a short practice hole. Before playing, predict the first target and the most likely difficult next shot. Play it out, count every stroke and describe one decision while you can still remember it. A useful reflection names the situation, the action and its effect.'],
+['Choose the next practice','Look at two or three recent examples. Decide whether the problem began with the target choice, the strike or the next shot. Pick a shot you can set up again. For example, putt six balls from six metres and count how many stop within a metre of the cup. Keep the first set as your baseline.'],
+['Try it again next week','Repeat the task under similar conditions before increasing difficulty. Then test it with one ball on a different hole. A better drill score is encouraging. When the same shot comes up on the course, notice whether you choose a better target or leave yourself a shorter putt. After the round, ask yourself, “Would I play that shot the same way again?”']
 ]];
 const technique = [
 ['Putting','Read the slope from behind the ball and picture the path into the cup. Choose a start line, aim the face, then make a smooth rocking stroke. On a flat short putt, watch whether the ball begins on that line. On a long putt, also note how far it finishes from the hole. A straight putt that stops well short points to pace.'],
 ['Chipping','A chip flies briefly and then rolls. Walk through the shot in two parts: where the first bounce should land and how much green remains for rollout. With a narrow, balanced stance, make a small swing through the ball. Compare two clubs from the same lie to see how much each rolls after landing.'],
-['Sand play','In a designated practice bunker, begin on a level lie with a shallow lip and a clear landing area. For a greenside splash shot the club enters the sand a little behind the ball and moves sand and ball onto the green. Use a balanced stance and swing through. Thick sand, a high lip or a buried ball changes the challenge. Start with the easier exit.'],
+['Sand play','In a designated practice bunker, begin on a level lie with a shallow lip and a clear landing area. For a greenside splash shot the club enters the sand a little behind the ball and moves sand and ball onto the green. Set your feet securely in the sand and let the club swing through to a finish. Look at the lie and the height of the bunker lip before you pick a landing spot. Start with the easier exit.'],
 ['Iron swing','An iron approach needs enough carry to reach its landing area. Carry is the distance to the first bounce. Aim the face at a window, set your feet comfortably, turn back and swing through to a balanced finish. From grass, look for ball contact before the turf. On a mat, watch flight and first landing because the mat can hide heavy contact.'],
-['Driver swing','A driver plays a teed ball towards a distant target. Pick two existing range markers as a fairway. Set up with the ball forward in your stance, make a balanced turn and finish under control. Record the start direction and finish side separately. Use the pattern across several shots when choosing your next aim point.']
+['Driver swing','On a longer hole you might choose a driver for your tee shot. Pick two existing range markers as a fairway. Set up with the ball forward in your stance, make a balanced turn and finish under control. Record the start direction and finish side separately. Use the pattern across several shots when choosing your next aim point.']
 ];
 const referencesBySection=[[],['values','parents','rules'],['values','strategy'],['score'],['drills','practice','strategy'],['junior','drills'],['rules','score','junior','parents'],['values','strategy','junior']];
 Object.assign(sources,{
@@ -48,39 +48,39 @@ const workshops = [
   null,
   [
     {
-      "goal": "Lead an inclusive first practice and explain team selection.",
-      "activity": "Run a six-person launchpad with three pairs. Demonstrate one safe turn and rotate player, observer and reporter duties. Finish when each learner can name a team behaviour and a personal next step.",
+      "goal": "Help six beginners feel welcome and understand how players are picked for matches.",
+      "activity": "Pair up six golfers. Show them where to wait while someone putts. Then let each pair play a hole, count the strokes and swap jobs. Before they move on, ask, “What did your partner do that made it easier for you to play?”",
       "cases": [
         [
           "A captain says the team should show respect.",
           "Demonstrate waiting behind the line",
-          "Translate the word into an action another person can see during a shot."
+          "Try asking, “Where could you stand so Ella can putt without seeing you move?” Let the pair show you."
         ],
         [
           "Two experienced golfers take every demonstration turn.",
-          "Rotate the demonstration job",
-          "A timed rotation gives newcomers a meaningful role before confidence develops."
+          "Invite a different pair to show the next shot",
+          "A quieter player can point out the target while a partner putts. Next turn, they switch."
         ],
         [
           "You have four event places for seven players.",
-          "Publish trial criteria before selection",
+          "Tell players how the match squad will be picked",
           "Players need to understand what evidence counts before they compete for places."
         ],
         [
           "A first-timer arrives without equipment.",
           "Check loan equipment and fit",
-          "At the launchpad, identify access needs before grouping golfers by experience."
+          "Find a club the student can handle and show them where to put it between turns."
         ],
         [
-          "A trialist asks what to practise after missing selection.",
+          "A golfer who didn’t make the match squad asks, “What should I work on?”",
           "Give one observation and a next goal",
-          "Connect the next session to a specific part of the trial that the player can influence."
+          "Pick something you saw at practice. “Your chips landed where you aimed. Next time, let’s see if we can leave you a shorter putt.”"
         ]
       ]
     },
     {
-      "goal": "Join a practice group and contribute during another player’s turn.",
-      "activity": "Play Partner Welcome. Greet a teammate, ask their name, then take turns playing a mini-hole. Earn a team point for each of three actions: waiting safely, counting honestly and including your partner.",
+      "goal": "Join a pair, take your turn and help a teammate feel welcome.",
+      "activity": "Introduce yourself to your partner and play a short hole together. While your partner putts, give them room and keep count quietly. Swap roles. See if you can both remember three things: give each other space, count every stroke and invite the next player in.",
       "cases": [
         [
           "You are next and someone is still putting.",
@@ -88,7 +88,7 @@ const workshops = [
           "A predictable waiting place gives the player room to finish."
         ],
         [
-          "You notice you left out your final tap.",
+          "You notice you left out your tap-in.",
           "Correct your count aloud",
           "Honesty starts with reporting your own strokes even when the total rises."
         ],
@@ -110,8 +110,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Use a partner observation to improve one team habit.",
-      "activity": "Play three partner holes. On each, record one action that helped a teammate prepare. Choose one habit to repeat on all three holes next time and ask your partner to tally it.",
+      "goal": "Be the playing partner you’d like to have on the course.",
+      "activity": "Over three practice holes, watch for something your partner does that helps you play. Maybe they stand still just as you settle over a putt. Tell them what you noticed. Pick one habit to try yourself and ask whether they saw it on all three holes.",
       "cases": [
         [
           "Your note says only “good teammate.”",
@@ -141,8 +141,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Lead a peer group fairly when results and team responsibilities compete.",
-      "activity": "Simulate a trial with two similarly scoring players. Apply the published criteria, write an evidence-based decision and identify one chance for each player to improve.",
+      "goal": "Handle a team selection fairly, even when a friend is involved.",
+      "activity": "Imagine two teammates have posted similar scores and there’s one place left for a match. Read the selection criteria the coach shared before practice. What would you want the coach to consider? Explain how you’d apply the same criteria if one player were your closest friend.",
       "cases": [
         [
           "Your friend narrowly misses the announced selection standard.",
@@ -155,8 +155,8 @@ const workshops = [
           "A defined speaking role opens space for someone who has useful evidence."
         ],
         [
-          "You want to change a flawed trial format midway.",
-          "Record the issue for a future trial",
+          "Halfway through practice, you spot a problem with the way the team is being picked.",
+          "Suggest the change before the next team selection",
           "A prospective revision protects comparability for the current group."
         ],
         [
@@ -172,12 +172,12 @@ const workshops = [
       ]
     },
     {
-      "goal": "Support a junior through selection and team practice.",
-      "activity": "Before a trial, find the entry criteria together. Afterwards invite the child to name one contribution and one goal. Success means the child can explain a next step in their own words.",
+      "goal": "Help your child understand team selection and feel part of practice.",
+      "activity": "Before team practice, read the coach’s note with your child. If places for a match are limited, check how players will be selected. Afterwards try, “Who did you play with today?” Let that conversation lead into what they enjoyed or want to work on.",
       "cases": [
         [
           "You want to know how the squad will be picked.",
-          "Read the school trial notice",
+          "Read the coach’s team selection note",
           "The school sets its event selection process and communicates it to families."
         ],
         [
@@ -186,7 +186,7 @@ const workshops = [
           "Let the child describe the experience and choose when to talk about improvement."
         ],
         [
-          "Your child needs a club for the launchpad.",
+          "Your child needs a club for their first practice.",
           "Check equipment with the coach",
           "The organiser knows which items are available to borrow."
         ],
@@ -196,7 +196,7 @@ const workshops = [
           "Redirect the conversation to something the child could influence."
         ],
         [
-          "You have a private question about the trial.",
+          "You’d like to ask why your child wasn’t picked for the next match.",
           "Arrange a conversation with the coach",
           "Discuss your own child’s feedback away from the other students."
         ]
@@ -205,8 +205,8 @@ const workshops = [
   ],
   [
     {
-      "goal": "Teach a reset routine that beginners can use without prompting.",
-      "activity": "Demonstrate a miss and reset. Run pairs in separate lanes, with observers clear of the stroke. Rotate after three putts. Count success when each learner independently resets twice.",
+      "goal": "Show a junior how to settle down and choose the next shot after a miss.",
+      "activity": "Miss a putt on purpose. Step away, take a breath and say, “That one went long. For this next one, I’m looking at the front of the cup.” In pairs, have one golfer putt while the other watches from a safe spot. Can each golfer start fresh twice without a reminder?",
       "cases": [
         [
           "Students imitate your swing but miss the reset.",
@@ -236,8 +236,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Prepare for a shot and restart after a miss.",
-      "activity": "Play Name the Spot. Choose a visible spot before each of five practice shots. Score one point each time you name it and play when ready. Aim for four points.",
+      "goal": "Choose where you want the ball to go and start fresh after a miss.",
+      "activity": "Choose a spot you can see from the ball. Before each of five shots, tell your partner where you want the ball to go. Give yourself a point each time you remember. See if you can get four points, even if a couple of shots miss.",
       "cases": [
         [
           "You have a ball ready but no plan.",
@@ -267,8 +267,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Recognise a rushed routine and restore it across a set.",
-      "activity": "Play Reset Streak over five opportunities after misses. Have a partner record routine and result separately. Reach four completed resets and identify which step was easiest to skip.",
+      "goal": "Spot the part of your pre-shot routine you skip when you feel rushed.",
+      "activity": "After your next five misses, ask a partner to mark whether you stepped back, chose a target and settled over the ball again. Record the shot result separately. If you did it four times, look at the fifth: what made you hurry?",
       "cases": [
         [
           "Your first three balls start immediately after setup.",
@@ -292,14 +292,14 @@ const workshops = [
         ],
         [
           "You completed two resets in the first set.",
-          "Repeat the same five opportunities",
+          "Play another set of five",
           "A comparable second set shows whether the routine becomes more consistent."
         ]
       ]
     },
     {
-      "goal": "Defend a target choice under pressure and evaluate commitment.",
-      "activity": "Draw a match situation before each of six shots. Declare the intended target and acceptable miss. After each shot record decision quality and execution separately. Justify four choices using the situation.",
+      "goal": "Pick a target you can commit to when the match is on the line.",
+      "activity": "Play six shots as if each were the last hole of a match. Before each one, tell your partner where you’re aiming and which side gives you room to miss. Afterwards ask two questions: “Did I pick the right shot?” and “Did I hit the shot I picked?” Explain four of your choices.",
       "cases": [
         [
           "The wind changes while you wait.",
@@ -314,23 +314,23 @@ const workshops = [
         [
           "You hit the chosen line but the plan left no margin.",
           "Review target selection",
-          "Execution matched intent, so learning comes from how the target was chosen."
+          "You hit your line. What would a target a few metres farther from trouble have left you?"
         ],
         [
           "A sensible target produces a poor strike.",
-          "Record an execution miss",
+          "Note where the strike let you down",
           "One poor strike does not establish that the original plan was weak."
         ],
         [
           "You want to practise committing with spectators watching.",
-          "Add one pressure variable",
+          "Add one source of pressure",
           "Keep the rest of the task stable so you can interpret a change in routine."
         ]
       ]
     },
     {
-      "goal": "Support a junior’s reset without directing the next shot.",
-      "activity": "After practice, invite your child to show one reset they used. Let them choose whether to explain or demonstrate. Success means you can recognise their cue and allow space for it.",
+      "goal": "Recognise your child’s routine and give them room to use it.",
+      "activity": "After practice, try asking, “What do you do when a shot gets under your skin?” If your child wants to show you, let them talk you through it. Next time you see them step back and take a breath, give them time to play.",
       "cases": [
         [
           "Your child looks frustrated after a miss.",
@@ -362,13 +362,13 @@ const workshops = [
   ],
   [
     {
-      "goal": "Teach a group to reconcile a regular stroke-play card.",
-      "activity": "Set out three imaginary holes. Demonstrate reconstructing one, then rotate player and marker. Success means each pair can agree the hole scores, explain one discrepancy and describe the return procedure.",
+      "goal": "Show a group how to check a scorecard together before returning it.",
+      "activity": "Talk your group through three holes on a sample scorecard. On one hole, deliberately leave out a putt. Give each pair a turn as player and marker. Can they find the missing stroke, agree on the score and explain who checks the card before it goes in?",
       "cases": [
         [
           "A pupil counts two trips onto the green as the score.",
           "Rebuild the individual strokes",
-          "Trace each attempt to strike the ball, including the final tap."
+          "Talk through each stroke in order, including the tap-in."
         ],
         [
           "Students combine practice points and strokes.",
@@ -393,8 +393,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Count a hole and explain its score relative to par.",
-      "activity": "Play a three-hole imaginary round. Draw a dot for every stroke. Convert the dots to scores, then add the three numbers. Aim for three accurate hole scores and one accurate total.",
+      "goal": "Count your strokes and tell a partner how your score compares with par.",
+      "activity": "Imagine three holes with a partner. Describe each shot and draw a small mark for every stroke. At the end of each hole, count the marks and write the score. Add the three scores, then swap cards and check each other’s maths.",
       "cases": [
         [
           "A drive, an approach and two putts finish the hole.",
@@ -417,15 +417,15 @@ const workshops = [
           "Add all three hole totals for regular stroke play."
         ],
         [
-          "A teammate remembers your last short tap.",
-          "Count the tap in the hole total",
+          "A teammate remembers your tap-in.",
+          "Include the tap-in in your score",
           "A very short shot still counts as a stroke."
         ]
       ]
     },
     {
-      "goal": "Use hole records to distinguish scoring mistakes from playing mistakes.",
-      "activity": "Audit a partner’s three-hole practice card against their shot descriptions. Locate one missing stroke, one correctly counted difficult hole and one practice point. Correct the card and choose a training priority.",
+      "goal": "Check a hole score and recognise when the score points to something worth practising.",
+      "activity": "Ask a partner to describe three holes while you follow along on a practice card. Include a missing putt, a difficult hole that really did take six strokes and a point earned in a practice game. Which entry needs correcting? Which hole tells you what to practise?",
       "cases": [
         [
           "A four-stroke description includes one applicable penalty stroke.",
@@ -455,8 +455,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Adapt a final-hole strategy to gross stroke play or match play.",
-      "activity": "Use the same three hypothetical scores, three, four and six. Estimate what each means against an opponent in for four and for your 18-hole total. Defend a route for both formats.",
+      "goal": "Choose a line on the final hole that suits the competition you’re playing.",
+      "activity": "Imagine you can make a three, a four or a six on the last hole. First play it as stroke play. Then imagine your match-play opponent has already made four. Tell a teammate which line you’d take in each case and what an aggressive miss would cost.",
       "cases": [
         [
           "Opponent is in for four and you take six.",
@@ -486,8 +486,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Follow a junior’s score and support an accurate return.",
-      "activity": "Use a sample par-four hole. Ask your child to tell its story, then explain what their five means. Success means you can explain bogey and identify who checks the competition card.",
+      "goal": "Follow your child’s score and understand who checks the card after a round.",
+      "activity": "Ask your child to talk you through a par four they played in five. Can you picture all five strokes? When they’re done, ask what they call that score. If it’s a competition, let them explain how they and their marker check the card.",
       "cases": [
         [
           "Your junior reports a bogey on a par four.",
@@ -505,7 +505,7 @@ const workshops = [
           "A practice game has its own scoring method."
         ],
         [
-          "Your child and marker disagree over a tap.",
+          "Your child and marker disagree about whether a tap-in was counted.",
           "Let the players reconstruct the shots",
           "Players can recall the order and take a remaining question to the Committee."
         ],
@@ -519,8 +519,8 @@ const workshops = [
   ],
   [
     {
-      "goal": "Run five stations and give one observation-based cue at each.",
-      "activity": "Demonstrate the stations one at a time. At full-swing stations use marked bays and keep observers behind the safety line. In the practice bunker release one hitter at a time. Success means every learner can describe one ball-flight observation and safely repeat the task.",
+      "goal": "Set up five practice stations and give each player one useful piece of feedback.",
+      "activity": "Walk your group through the five practice stations before anyone hits. Point out where partners stand at each one. At the bunker, work with one hitter at a time. Watch one shot, describe what the ball did and give the player one thing to try with the next ball.",
       "cases": [
         [
           "Three first putts finish short but start on line.",
@@ -550,8 +550,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Choose a shot for the ground, distance and target in front of you.",
-      "activity": "Start one putter-length from a cup, then try a short chip and finish the hole. Try irons and driver in separate range bays with your coach. Success means you can match each shot to one sensible target and explain where the ball should first land or roll.",
+      "goal": "Choose a putt, chip, bunker shot, iron or drive for the shot in front of you.",
+      "activity": "Start a putter-length from the hole. Putt out, then move just off the green, chip on and putt out again. At the range, pick a landing spot for an iron and a wide fairway for your driver. Before each shot, tell your coach what you want the ball to do.",
       "cases": [
         [
           "You are on the green with smooth grass to the cup.",
@@ -581,8 +581,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Use five small data sets to select the next scoring-zone practice.",
-      "activity": "Play two sets at your weakest station. Use the same start, target and attempt count. Aim for one more success or a smaller typical miss. Record whether trouble began before landing or during rollout.",
+      "goal": "Use your usual miss to choose the station that will help your scoring.",
+      "activity": "Pick the station that cost you the most strokes in your last practice round. Play two equal sets from the same spot. Count how many meet your target and write down your usual miss. Can you get one more ball on target or leave yourself a shorter next shot?",
       "cases": [
         [
           "Four long putts start well but all stop two metres short.",
@@ -612,8 +612,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Choose a route using typical outcomes and the next shot.",
-      "activity": "Simulate a three-hole finish. For each location declare the safest useful miss and play one ball to completion. Score the whole hole. Compare the route you chose with what a second route might leave.",
+      "goal": "Weigh the reward of a difficult shot against what you might have to play next.",
+      "activity": "Play three short practice holes with one ball. Before each shot, pick a target and name the side where a miss would still leave you a shot. Hole out before you judge the choice. Would another route have left you an easier next putt or approach?",
       "cases": [
         [
           "A downhill first putt can leave a difficult return.",
@@ -643,8 +643,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Recognise the five physical skills and support practice from the viewing area.",
-      "activity": "Let your child choose two stations. At each, ask what they intend the ball to do and what they saw. Success means you can describe both tasks without needing to demonstrate a swing.",
+      "goal": "Follow what your child is working on at each practice station.",
+      "activity": "Let your child pick two stations. Before each turn, ask where they’re aiming. Afterwards, ask where the ball actually landed or stopped. If they can show you the difference, you’ve got something to talk about without needing to coach their swing.",
       "cases": [
         [
           "Your child wants a putting game at home.",
@@ -676,8 +676,8 @@ const workshops = [
   ],
   [
     {
-      "goal": "Adapt one partner game for differing abilities.",
-      "activity": "Set two start spots and one broad zone. Demonstrate how a pair earns a shared point, then give both players three turns. Adjust one difficulty variable and check whether each partner can explain how to score.",
+      "goal": "Run a partner game where golfers of different abilities both get a useful challenge.",
+      "activity": "Set out two starting spots and one putting zone. Each partner gets three putts, taking turns, and both contribute to one team score. If nobody scores, bring the start closer. Before the next set, ask one of the players to explain how the pair earns a point.",
       "cases": [
         [
           "A long waiting line forms at a single cup.",
@@ -707,8 +707,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Play a cooperative target game and choose a suitable difficulty.",
-      "activity": "Take three turns each rolling into a broad zone. Count one shared point for every finish inside. Repeat and see whether your pair can match or improve its score.",
+      "goal": "Play a putting game with a teammate and choose a distance that works for both of you.",
+      "activity": "Take three putts each. If the ball stops in the zone, your pair earns a point. Switch after every ball so you both get a go. Play again from the same spot and see if you can match or beat your first score.",
       "cases": [
         [
           "Your partner stops a ball inside the zone.",
@@ -738,8 +738,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Compare practice sets under controlled conditions.",
-      "activity": "Play two six-ball sets from the same mark. Record the zone size, successes and typical miss. Aim to improve by one, then change one constraint and begin a fresh comparison.",
+      "goal": "Set a personal best you can fairly compare with your next set of putts.",
+      "activity": "Putt six balls, mark how many finish in the zone and jot down where the others stop. Try six more from the same spot. Aim for one more in the zone. If you move the starting mark or change the target, start a new score.",
       "cases": [
         [
           "You score four after moving the start much closer.",
@@ -759,7 +759,7 @@ const workshops = [
         [
           "A partner practises only twice while you try six balls.",
           "Equalise the attempt count",
-          "Raw success totals are easier to compare over equal opportunities."
+          "Give each player six balls. Now four in the zone means the same thing for either player."
         ],
         [
           "You repeatedly score six of six.",
@@ -769,12 +769,12 @@ const workshops = [
       ]
     },
     {
-      "goal": "Design pressure practice that preserves decision quality.",
-      "activity": "Play six single-ball attempts. Start with a quiet baseline, then add one consequence, such as needing the last ball in the zone to equal a prior score. Log choices as well as outcomes.",
+      "goal": "Find out how your target or pace changes when the last ball counts.",
+      "activity": "Putt six balls with one ball counting at a time. On the second set, imagine the last putt needs to finish inside the zone to tie your best. Pay attention to your target and pace on that last ball. What changed when the score mattered?",
       "cases": [
         [
           "You add a timer, crowd and smaller target together.",
-          "Isolate one pressure variable",
+          "Try one source of pressure at a time",
           "Several simultaneous changes obscure which caused difficulty."
         ],
         [
@@ -793,15 +793,15 @@ const workshops = [
           "A repeatable action allows pressure without abandoning the routine."
         ],
         [
-          "You want to see if practice transferred.",
+          "Can you play the same shot when you get just one chance on the course?",
           "Test a single ball on a different hole",
           "A fresh situation removes the advantage of repeatedly correcting the same shot."
         ]
       ]
     },
     {
-      "goal": "Run a five-minute family game that a child wants to repeat.",
-      "activity": "Roll towards a towel on a clear floor. Take three turns each and share points. Ask your child to choose one change or finish for the day. Success is both taking part and the child having a say.",
+      "goal": "Play a five-minute game your child can help shape.",
+      "activity": "In a clear space at home, roll balls towards a towel. Take three turns each and count how many stop on it between you. Let your child decide whether to move the towel, play another round or call it a day.",
       "cases": [
         [
           "A child worries about losing to an adult.",
@@ -833,8 +833,8 @@ const workshops = [
   ],
   [
     {
-      "goal": "Prepare a station card with accurate references and observable feedback.",
-      "activity": "Build a card with setup, safety position, one demonstration cue, one success measure and a source link. Ask a colleague to explain how to run it from the card alone.",
+      "goal": "Make a practice card another coach can pick up and use.",
+      "activity": "Make a station card another coach could use tomorrow. Sketch where players wait, write the words you’ll use to demonstrate the shot and say how a partner can tell whether it worked. Hand the card to a colleague and see if they can set it up.",
       "cases": [
         [
           "You need the official stroke-play certification procedure.",
@@ -853,7 +853,7 @@ const workshops = [
         ],
         [
           "Your card says only “work on accuracy.”",
-          "Write a distance and finish criterion",
+          "Say where to start and where the ball should finish",
           "The observer needs a visible sign of success."
         ],
         [
@@ -864,8 +864,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Find the right person or page for a first-practice question.",
-      "activity": "Make a three-item bookmark list: the team notice, a rules page and your practice log. Solve three sample questions by naming the source and explaining what you would look for.",
+      "goal": "Know where to look when you have a question before practice.",
+      "activity": "Save three things you can find again: the team’s practice message, the Rules of Golf and your practice notes. Can you find where to meet, where a hole begins and how many putts you got inside your target last time?",
       "cases": [
         [
           "You want to know where the team meets.",
@@ -895,8 +895,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Build a practice record that another player can reproduce.",
-      "activity": "Write a six-ball practice card. Give it to a partner and ask them to recreate the setup. Success means they can match the start, target and attempt count without asking for missing measurements.",
+      "goal": "Keep practice notes clear enough for a teammate to set up the same drill.",
+      "activity": "Write down your six-ball putting drill as if a teammate were borrowing it. Include where to stand, how big the target is and what counts as a good putt. Give them the note and see if they can set it up without your help.",
       "cases": [
         [
           "A log says “putted well today.”",
@@ -914,7 +914,7 @@ const workshops = [
           "The difference may influence the outcome."
         ],
         [
-          "A video drill claims to set the official stroke total.",
+          "A video drill gives scoring advice that sounds different from the Rules of Golf.",
           "Check the scoring rule",
           "Instructional advice does not determine official scoring."
         ],
@@ -926,8 +926,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Evaluate a source before using it for a competitive decision.",
-      "activity": "Compare an official rule, an event notice and your recent carry log for a simulated tournament. Name which question each answers and record one uncertainty to resolve before play.",
+      "goal": "Match a tournament question to the rule, event notice or shot data that answers it.",
+      "activity": "For your next event, open the official rules, the organiser’s event notice and your own carry distances. Find the tie procedure, identify which club usually carries the front bunker and decide whom to ask about a disputed score.",
       "cases": [
         [
           "You need the competition’s tie procedure.",
@@ -957,8 +957,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Build a short set of trustworthy links for the family.",
-      "activity": "Save the current team notice, a parent resource and an official rules link. Find arrival information, an encouragement idea and a basic scoring explanation using the appropriate item each time.",
+      "goal": "Find the information your family needs before a practice or match.",
+      "activity": "Save the current team notice, a junior golf parent guide and the official rules. Try finding three things: where families may watch, a question to ask after practice and what it means when a player says they won a hole.",
       "cases": [
         [
           "You need the spectator viewing area.",
@@ -990,8 +990,8 @@ const workshops = [
   ],
   [
     {
-      "goal": "Lead a final practice and assign one evidence-based next step.",
-      "activity": "Run a three-hole mini-course with rotating player and observer roles. Demonstrate the first turn, collect two observations per learner and agree a next task. Success means each learner can explain the task and its target.",
+      "goal": "Finish practice with a next step each junior understands.",
+      "activity": "Set up three short holes. Play the first one yourself so students can see the start, target and finish. Swap who plays and who watches. Before each golfer leaves, agree on one thing to try next week and how you’ll tell whether it helped.",
       "cases": [
         [
           "The group is unsure how to start the final challenge.",
@@ -1016,13 +1016,13 @@ const workshops = [
         [
           "You want to check improvement next week.",
           "Repeat the original setup first",
-          "A comparable baseline clarifies improvement before transfer."
+          "Start from the original marker so you can compare the two scores. Then move to a different hole."
         ]
       ]
     },
     {
-      "goal": "Play one short hole independently and describe the next practice.",
-      "activity": "Choose a safe start with your coach, name a target and play until the ball drops. Tell a partner the score and one shot you would like to try again. Repeat when you can explain all three.",
+      "goal": "Play a short hole, keep your own score and pick one shot to practise.",
+      "activity": "Play a short hole with your coach. Pick a target, play the ball where it finishes and count your strokes until you hole out. Tell a partner your score and choose one shot you’d like another go at. Show them how you’ll practise it.",
       "cases": [
         [
           "You arrive at the start without a plan.",
@@ -1037,7 +1037,7 @@ const workshops = [
         [
           "You tap in after two earlier strokes.",
           "Report three strokes",
-          "The last tap belongs in the total."
+          "The tap-in was your third stroke."
         ],
         [
           "Your partner asks what you learned.",
@@ -1052,8 +1052,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Use a short round to identify a measurable next goal.",
-      "activity": "Play three short holes. Record the difficult next shot on each. Select one repeated problem, design a six-ball task and compare with a second equal set. Aim for a decision supported by two observations.",
+      "goal": "Use three holes to decide what deserves your next ten minutes of practice.",
+      "activity": "Play three short holes and note which shot made the next one difficult. If the same miss shows up twice, build a six-ball game around it. Play a second set from the same spot and see whether you leave the next shot any easier.",
       "cases": [
         [
           "The worst-feeling miss appears once but another appears twice.",
@@ -1073,7 +1073,7 @@ const workshops = [
         [
           "Your practice result improves twice in a row.",
           "Try one ball on a new hole",
-          "Transfer asks whether the skill survives a different situation."
+          "With one ball and a new lie, you’ll have to choose the shot for yourself."
         ],
         [
           "The same miss returns in the round.",
@@ -1083,22 +1083,22 @@ const workshops = [
       ]
     },
     {
-      "goal": "Evaluate decision quality and transfer under competition conditions.",
-      "activity": "Play a three-hole simulation. Declare the target and acceptable miss before each shot. Score decision and execution separately. Defend one change using results from two situations and schedule a one-ball retest.",
+      "goal": "Work out whether your target or your strike cost you a stroke under pressure.",
+      "activity": "Play three holes as if you were in a competition. Tell your partner your target and safest miss before each shot. Afterwards, find one choice you’d keep despite a poor strike and one you’d change despite good contact. Try the new plan with one ball next practice.",
       "cases": [
         [
           "A poor strike follows an appropriate target.",
-          "Record the execution error",
+          "Note the poor strike",
           "The original choice can remain sound despite the outcome."
         ],
         [
           "A perfect strike to a risky target leaves a blocked next shot.",
           "Review the strategic choice",
-          "The intended route itself created difficulty."
+          "You hit it where you meant to. Next time, aim where you can see the green for your approach."
         ],
         [
-          "You only practise one flag from an identical lie.",
-          "Add a one-ball transfer test",
+          "You’ve hit half a dozen balls from the same lie to the same flag.",
+          "Play one ball from a new lie",
           "A new situation tests independent planning."
         ],
         [
@@ -1114,8 +1114,8 @@ const workshops = [
       ]
     },
     {
-      "goal": "Help a junior set a next goal and recognise progress.",
-      "activity": "Ask your child to choose a favourite moment and one thing to repeat. Agree on a short practice time, then invite them to explain what success would look like. Let the child own the plan.",
+      "goal": "Help your child choose something they’d enjoy working on next.",
+      "activity": "Ask, “Which shot would you like to play again?” If your child wants another practice, let them pick the game. Agree on a time that works and ask what they’d like to be able to do by the end.",
       "cases": [
         [
           "Your junior is quiet straight after the round.",
