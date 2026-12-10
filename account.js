@@ -15,7 +15,7 @@ async function connectAccount(){
    try{if(user)await authSdk.signOut(auth);else await authSdk.signInWithPopup(auth,new authSdk.GoogleAuthProvider())}
    catch{statusLine.textContent='Sign-in change did not finish. Check the browser popup setting and try again.'}
   };
-  attempts=user?[]:guest;saveAttempt=guestSave;resetAccountView();
+  practiceOwner=user?user.uid:'guest';attempts=user?[]:guest;saveAttempt=guestSave;resetAccountView();
   if(!user)return;
   const epoch=accountEpoch,collection=dbSdk.collection(db,'learners',user.uid,'attempts');
   saveAttempt=record=>dbSdk.setDoc(dbSdk.doc(collection,record.id),record);

@@ -28,3 +28,4 @@ input{accent-color:#c1282e}
   .course-intro { grid-template-columns: 1fr; gap: .8rem; padding-top: 0; }
   .team-mark { width: 90px; }
 }
+.field-links{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}.field-links .card{padding:.65rem 1rem}#planner label,#practice label{display:inline-grid;gap:.25rem;margin:.4rem}#practice input,#planner select{font:inherit;max-width:100%}@media print{body:has(#plan) :is(header,footer,.bar,#planner,#printPlan,details),body:has(#plan) #main>p{display:none}#plan{border:none;color:black}}

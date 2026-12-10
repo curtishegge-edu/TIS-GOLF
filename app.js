@@ -8,30 +8,32 @@ let attempts=guest, saveAttempt=async record=>{
   guest=next; attempts=guest;
 };
 const sessionResults=new Map(), drafts=new Map();
-const route=(r,s)=>'#/'+r+(s===undefined?'':'/'+s);
+const route=(r,s,key)=>'#/'+r+(s===undefined?'':'/'+s)+(key?'/'+key:'');
 function locationState(){
-  const match=location.hash.match(/^#\/([0-4])(?:\/([0-8]))?$/);
-  return match?[Number(match[1]),match[2]===undefined?null:Number(match[2])]:[null,null];
+  const match=location.hash.match(/^#\/([0-4])(?:\/([0-8]))?(?:\/([a-z-]+))?$/);
+  return match?[Number(match[1]),match[2]===undefined?null:Number(match[2]),match[3]]:[null,null];
 }
 const links=keys=>keys.map(k=>'<a href="'+sources[k][1]+'">'+sources[k][0]+'</a>').join(' · ');
 function render(){
- const [r,s]=locationState();
+ const [r,s,key]=locationState();
  if(r===null){ main.innerHTML='<section class="course-intro"><img class="team-mark" src="golf-team.webp" alt="TIS Golf team"><div><h1>TIS Golf Training Course</h1><p>Learn how to play a hole, practise your shots and keep score. Coaches and families can follow their own lessons to support junior golfers on the range and on the course.</p><div class="athletics-credit"><img src="tigers-athletics.webp" alt=""><span>Part of TIS Tigers Athletics</span></div></div></section><h2>Who are you learning as?</h2><div class="grid">'+roles.map((name,i)=>'<a class="card" href="'+route(i)+'"><strong>'+name+'</strong><small>'+['Plan a practice and give feedback','Learn your first shots','Build consistency','Make competitive decisions','Support your junior golfer'][i]+'</small></a>').join('')+'</div>';return; }
  const history=attempts.filter(a=>a.profile===r).sort((a,b)=>b.time-a.time);
  const completed=new Set(history.map(a=>a.section));
  main.innerHTML='<div class="bar"><a href="'+(s===null?'#':route(r))+'">'+(s===null?'All profiles':'← Course sections')+'</a><label>Learning as <select id="profile">'+roles.map((x,i)=>'<option value="'+i+'" '+(i===r?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
- main.querySelector('select').onchange=e=>location.hash=route(e.target.value,s===null?undefined:s);
+ main.querySelector('#profile').onchange=e=>location.hash=route(e.target.value,s===null?undefined:s,key);
  if(s===null){
  const cards = sectionOrder.map((id, position) =>
    '<a class="card" href="' + route(r, id) + '"><strong>' + sections[id] + '</strong>' +
-   '<small>Section ' + (position + 1) + ' · ' + (completed.has(id) ? 'Completed' : 'Lesson and quiz') +
+   '<small>Section ' + (position + 1) + ' · ' + (completed.has(id) ? 'Latest quiz '+history.find(a=>a.section===id).score+'/5' : 'Lesson and quiz') +
    '</small><div>' + outlines[id] + '</div></a>'
  ).join('');
- const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
- main.insertAdjacentHTML('beforeend', '<h1>Your course</h1><div class="grid">' + cards + '</div>' + progress);
+ const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
+ main.insertAdjacentHTML('beforeend', '<h1>Your course</h1>'+fieldLink(r,destinations[r],starts[r])+'<h2>Course sections</h2><div class="grid">' + cards + '</div>' + progress);
  return;
  }
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
+ if(key&&fieldPage(r,s,key))return;
+ main.insertAdjacentHTML('beforeend',fieldMenu(r,s));
  const paragraph=(title,body)=>'<h3>'+title+'</h3><p>'+body+'</p>';
  const opening=paragraph(...profileReadings[s][r]);
  if(s===0){
@@ -42,10 +44,10 @@ function render(){
  const resource=s===6?'<article>'+paragraph(...resourceCards[r])+'</article>':'';
  const flightDiagram='<figure aria-label="Chip shot diagram"><svg viewBox="0 0 400 115" width="100%" style="max-width:550px" role="img" aria-label="Side view: the chip flies to its first bounce, then rolls along the green to a finish zone"><rect x="294" y="65" width="90" height="25" fill="#f7dfe0"/><path d="M15 90 H385" stroke="#222"/><path d="M24 86 Q96 0 167 86" fill="none" stroke="#c1282e" stroke-width="3"/><path d="M167 86 H337" stroke="#222" stroke-width="3" stroke-dasharray="6 4"/><circle cx="167" cy="86" r="4" fill="#c1282e"/><text x="50" y="37">Flight</text><text x="190" y="76">Rollout</text><text x="126" y="110">First bounce</text><text x="312" y="58">Finish</text></svg><figcaption>For a chip, choose both a first-bounce spot and a finish zone. The example shows the two parts of the shot. Distances vary with the club and surface.</figcaption></figure>';
  const stations=s===4?technique.map(([title],i)=>'<article>'+paragraph(title,shotInstruction[i][r])+(i===1?flightDiagram:'')+paragraph(['Try this with your group','Your first practice game','Work on consistency','Put it to the test','Try this with your child'][r],skills[i+1][r+1])+'</article>').join(''):'';
- const decisions=lesson.cases.map(([scene,action,why])=>paragraph(scene,action+'. '+why)).join('');
+ 
  main.insertAdjacentHTML('beforeend','<p class="lead">'+lesson.goal+'</p>'+opening+resource+stations+
  (s===2?paragraph('Practice game',skills[0][r+1]):'')+
- '<h2>At team practice</h2>'+decisions+'<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
+ '<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  }
  showQuiz(r,s);
  const next=sectionOrder[sectionOrder.indexOf(s)+1];
@@ -77,11 +79,11 @@ function showQuiz(r,s){
  const answers=q.map((_,i)=>Number(form.elements['q'+i].value));
  const record={id:crypto.randomUUID(),profile:r,section:s,score:answers.filter((v,i)=>v===q[i][2]).length,time:Date.now(),answers};
  const epoch=accountEpoch;
- try{await saveAttempt(record);if(epoch!==accountEpoch)return;sessionResults.set(key,record);if(locationState()[0]===r&&locationState()[1]===s)showQuiz(r,s);statusLine.textContent='Quiz attempt saved.'}
+ try{await saveAttempt(record);if(epoch!==accountEpoch)return;sessionResults.set(key,record);if(locationState()[0]===r&&locationState()[1]===s&&document.querySelector('#quiz'))showQuiz(r,s);statusLine.textContent='Quiz attempt saved.'}
  catch{
    if(epoch!==accountEpoch)return;
    sessionResults.set(key,record);
-   if(locationState()[0]===r&&locationState()[1]===s)showQuiz(r,s);
+   if(locationState()[0]===r&&locationState()[1]===s&&document.querySelector('#quiz'))showQuiz(r,s);
    statusLine.textContent='Your score is shown for this session. Progress could not be saved. Check the connection or ask the course administrator to check the Firestore rules.';
  }
  };
