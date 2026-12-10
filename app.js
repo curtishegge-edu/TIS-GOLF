@@ -17,42 +17,64 @@ const links=keys=>keys.map(k=>'<a href="'+sources[k][1]+'">'+sources[k][0]+'</a>
 function render(){
  const [r,s]=locationState();
  if(r===null){ main.innerHTML='<h1>Who are you learning as?</h1><div class="grid">'+roles.map((name,i)=>'<a class="card" href="'+route(i)+'"><strong>'+name+'</strong><small>'+['Plan a practice and give feedback','Learn your first shots','Build consistency','Make competitive decisions','Support your junior golfer'][i]+'</small></a>').join('')+'</div>';return; }
- const history=attempts.filter(a=>a.profile===r&&a.section===0).sort((a,b)=>b.time-a.time);
+ const history=attempts.filter(a=>a.profile===r).sort((a,b)=>b.time-a.time);
+ const completed=new Set(history.map(a=>a.section));
  main.innerHTML='<div class="bar"><a href="'+(s===null?'#':route(r))+'">'+(s===null?'All profiles':'← Course sections')+'</a><label>Learning as <select id="profile">'+roles.map((x,i)=>'<option value="'+i+'" '+(i===r?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
  main.querySelector('select').onchange=e=>location.hash=route(e.target.value,s===null?undefined:s);
  if(s===null){
- main.insertAdjacentHTML('beforeend','<h1>Your course</h1><article><strong>Quiz progress</strong><p>'+Number(history.length>0)+' of 1 available quiz completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="1" value="'+Number(history.length>0)+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>Introduction · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article><div class="grid">'+sections.map((x,i)=>'<a class="card" href="'+route(r,i)+'"><small>Section '+(i+1)+' · '+(i===0?'Lesson and quiz':i===2||i===4?'Practice activities':'Outline')+'</small><strong>'+x+'</strong>'+outlines[i]+'</a>').join('')+'</div>');return;
+ main.insertAdjacentHTML('beforeend','<h1>Your course</h1><article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="8" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article><div class="grid">'+sections.map((x,i)=>'<a class="card" href="'+route(r,i)+'"><small>Section '+(i+1)+' · '+(completed.has(i)?'Completed':'Lesson and quiz')+'</small><strong>'+x+'</strong>'+outlines[i]+'</a>').join('')+'</div>');return;
  }
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
  if(s===0){
  const l=lessons[r];
- main.insertAdjacentHTML('beforeend','<p class="lead">'+l[0]+'</p><h2>From tee to green</h2><p>A hole normally starts in the teeing area and ends when the ball drops into the cup on the putting green. A round can be 18 holes or fewer. In regular stroke play you add strokes made and penalty strokes (Rules 1.1 and 3.1a).</p><p>In 1457 Scotland’s Parliament banned golf and football to encourage archery practice. That law is the earliest known written mention of golf in Scotland. In 1744 golfers in Leith recorded 13 articles for competition. Other clubs later adapted them.</p><h2>Your lesson</h2><p>'+l[1]+'</p><h3>At school practice</h3><p>'+l[2]+'</p><article><h3>'+l[3]+'</h3><p>'+l[4]+'</p></article><p>'+links(['rules','score','history','articles',r===2||r===3?'strategy':'junior'])+'</p><h2>Check your understanding</h2><div id="quiz"></div>');
- showQuiz(r);
+ main.insertAdjacentHTML('beforeend','<p class="lead">'+l[0]+'</p><h2>From tee to green</h2><p>A hole normally starts in the teeing area and ends when the ball drops into the cup on the putting green. A round can be 18 holes or fewer. In regular stroke play you add strokes made and penalty strokes (Rules 1.1 and 3.1a).</p><p>In 1457 Scotland’s Parliament banned golf and football to encourage archery practice. That law is the earliest known written mention of golf in Scotland. In 1744 golfers in Leith recorded 13 articles for competition. Other clubs later adapted them.</p><h2>Follow a ball around a hole</h2><p>The fairway is the shorter grass along the main route. Rough is longer grass beside it. A bunker is a specially prepared area of sand. As you walk a hole, notice how each surface changes the next task. A ball on the green can roll all the way to the cup. A ball outside the green may need a short flight before it rolls. At the driving range you can repeat one type of shot. On the course you play the next shot from the situation the previous one created.</p><h2>Your lesson</h2><p>'+l[1]+'</p><h3>At school practice</h3><p>'+l[2]+'</p><article><h3>'+l[3]+'</h3><p>'+l[4]+'</p></article><p>'+links(['rules','score','history','articles',r===2||r===3?'strategy':'junior'])+'</p><h2>Check your understanding</h2><div id="quiz"></div>');
  } else {
- main.insertAdjacentHTML('beforeend','<p class="lead">'+outlines[s]+'</p>');
- if(s===2||s===4)for(const skill of (s===2?skills.slice(0,1):skills.slice(1)))main.insertAdjacentHTML('beforeend','<article><h2>'+skill[0]+'</h2><p>'+skill[r+1]+'</p></article>');
- if(s===6)main.insertAdjacentHTML('beforeend','<p>'+links(Object.keys(sources))+'</p>');
- main.insertAdjacentHTML('beforeend','<p>Full lesson and quiz in development.</p>');
+ const lesson=workshops[s][r];
+ const paragraph=(title,body)=>'<h3>'+title+'</h3><p>'+body+'</p>';
+ const fundamentals=readings[s].map(([title,body])=>paragraph(title,body)).join('');
+ const flightDiagram='<figure aria-label="Chip shot diagram"><svg viewBox="0 0 400 115" width="100%" style="max-width:550px" role="img" aria-label="Side view: the chip flies to its first bounce, then rolls along the green to a finish zone"><rect x="294" y="65" width="90" height="25" fill="#f7dfe0"/><path d="M15 90 H385" stroke="#222"/><path d="M24 86 Q96 0 167 86" fill="none" stroke="#c1282e" stroke-width="3"/><path d="M167 86 H337" stroke="#222" stroke-width="3" stroke-dasharray="6 4"/><circle cx="167" cy="86" r="4" fill="#c1282e"/><text x="50" y="37">Flight</text><text x="190" y="76">Rollout</text><text x="126" y="110">First bounce</text><text x="312" y="58">Finish</text></svg><figcaption>For a chip, choose both a first-bounce spot and a finish zone. The example shows the two parts of the shot. Distances vary with the club and surface.</figcaption></figure>';
+ const stations=s===4?technique.map(([title,body],i)=>'<article>'+paragraph(title,body)+(i===1?flightDiagram:'')+paragraph(roles[r]+' practice',skills[i+1][r+1])+'</article>').join(''):'';
+ const decisions=lesson.cases.map(([scene,action,why])=>paragraph(scene,action+'. '+why)).join('');
+ main.insertAdjacentHTML('beforeend','<p class="lead">'+lesson.goal+'</p>'+fundamentals+stations+
+ (s===2?paragraph('Practice game',skills[0][r+1]):'')+
+ '<h2>At team practice</h2>'+decisions+'<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><div id="quiz"></div>');
  }
+ showQuiz(r,s);
  if(s<7)main.insertAdjacentHTML('beforeend','<p><a class="link" href="'+route(r,s+1)+'">Next · '+sections[s+1]+' →</a></p>');
 }
-function showQuiz(r){
- const root=document.querySelector('#quiz'),q=quizzes[r],result=sessionResults.get(r);
+function sectionQuestions(role,section){
+ if(section===0)return quizzes[role];
+ const cases=workshops[section][role].cases;
+ return cases.map(([scene,correct,explanation],i)=>{
+   const alternatives=[1,2,3].map(offset=>cases[(i+offset)%cases.length][1]);
+   const answerIndex=(section+role+i)%4;
+   alternatives.splice(answerIndex,0,correct);
+   return [scene+' Which response fits this situation?',alternatives,answerIndex,explanation];
+ });
+}
+function showQuiz(r,s){
+ const key=r+'/'+s;
+ const root=document.querySelector('#quiz'),q=sectionQuestions(r,s),result=sessionResults.get(key);
  if(result){
  root.innerHTML='<h3>Score · '+result.score+'/5</h3>'+q.map(([question,choices,correct,why],i)=>'<p><strong>'+question+'</strong><br>Your answer: '+choices[result.answers[i]]+'<br>Correct answer: '+choices[correct]+'. '+why+'</p>').join('')+'<button>Retry quiz</button>';
- root.querySelector('button').onclick=()=>{sessionResults.delete(r);drafts.delete(r);showQuiz(r);root.querySelector('input').focus()};return;
+ root.querySelector('button').onclick=()=>{sessionResults.delete(key);drafts.delete(key);showQuiz(r,s);root.querySelector('input').focus()};return;
  }
- const picks=drafts.get(r)||[];
+ const picks=drafts.get(key)||[];
  root.innerHTML='<form>'+q.map(([question,choices],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+choices.map((x,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'" '+(picks[i]===j?'checked':'')+'>'+x+'</label>').join('')+'</fieldset>').join('')+'<button>Submit quiz</button></form>';
  const form=root.querySelector('form');
- form.onchange=e=>{picks[Number(e.target.name.slice(1))]=Number(e.target.value);drafts.set(r,picks)};
+ form.onchange=e=>{picks[Number(e.target.name.slice(1))]=Number(e.target.value);drafts.set(key,picks)};
  form.onsubmit=async e=>{
  e.preventDefault();const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;
  const answers=q.map((_,i)=>Number(form.elements['q'+i].value));
- const record={id:crypto.randomUUID(),profile:r,section:0,score:answers.filter((v,i)=>v===q[i][2]).length,time:Date.now(),answers};
+ const record={id:crypto.randomUUID(),profile:r,section:s,score:answers.filter((v,i)=>v===q[i][2]).length,time:Date.now(),answers};
  const epoch=accountEpoch;
- try{await saveAttempt(record);if(epoch!==accountEpoch)return;sessionResults.set(r,record);if(locationState()[0]===r&&locationState()[1]===0)showQuiz(r);statusLine.textContent='Quiz attempt saved.'}
- catch{statusLine.textContent='Could not save your attempt. Check your connection and submit again.';button.disabled=false}
+ try{await saveAttempt(record);if(epoch!==accountEpoch)return;sessionResults.set(key,record);if(locationState()[0]===r&&locationState()[1]===s)showQuiz(r,s);statusLine.textContent='Quiz attempt saved.'}
+ catch{
+   if(epoch!==accountEpoch)return;
+   sessionResults.set(key,record);
+   if(locationState()[0]===r&&locationState()[1]===s)showQuiz(r,s);
+   statusLine.textContent='Your score is shown for this session. Progress could not be saved. Check the connection or ask the course administrator to check the Firestore rules.';
+ }
  };
 }
 let accountEpoch=0;

@@ -1,5 +1,5 @@
 # School Golf Club
-Open index.html to preview the site. No build step is required. Introduction includes five tutorials and 25 questions. Later sections carry the supplied outline and practice games. Each completed quiz counts once toward progress for that profile, regardless of score. Retries add to history. Scores are for practice and are calculated in the browser.
+Open index.html to preview the site. No build step is required. Eight sections include 40 learner-specific lessons and 200 quiz items. The school scenarios and success targets are practice adaptations. Each completed quiz counts once toward progress for that profile, regardless of score. Retries add to history. Scores are for practice and are calculated in the browser.
 
 ## GitHub Pages
 1. Create a new repository. Upload the extracted files to the top level, with index.html at the root, and commit to main.
@@ -16,6 +16,6 @@ Open index.html to preview the site. No build step is required. Introduction inc
 Signed-in attempts are stored in learners/{Firebase UID}/attempts/{unique ID}. Guest attempts stay in browser storage. Guests share the device guest history. Signing in starts or resumes the account history and leaves guest scores separate. Sign out at the end of a shared-device session.
 
 ## Edit the curriculum
-content.js contains the profile order, section outlines, source URLs, lessons, skill activities and question banks. Each question includes four options, the zero-based correct option and feedback. When adding assessed sections, extend the lesson renderer, quiz keys, progress denominator and Firestore section validation together.
+curriculum.js contains section readings, skill instruction and profile-specific workshops. content.js contains the profile order, section outlines, source URLs, lessons, skill activities and question banks. Each question includes four options, the zero-based correct option and feedback. When adding assessed sections, extend the lesson renderer, quiz keys, progress denominator and Firestore section validation together.
 
 References: https://firebase.google.com/docs/auth/web/google-signin and https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
