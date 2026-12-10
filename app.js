@@ -22,7 +22,14 @@ function render(){
  main.innerHTML='<div class="bar"><a href="'+(s===null?'#':route(r))+'">'+(s===null?'All profiles':'← Course sections')+'</a><label>Learning as <select id="profile">'+roles.map((x,i)=>'<option value="'+i+'" '+(i===r?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
  main.querySelector('select').onchange=e=>location.hash=route(e.target.value,s===null?undefined:s);
  if(s===null){
- main.insertAdjacentHTML('beforeend','<h1>Your course</h1><article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article><div class="grid">'+sectionOrder.map((i,position)=>'<a class="card" href="'+route(r,i)+'"><small>Section '+(position+1)+' · '+(completed.has(i)?'Completed':'Lesson and quiz')+'</small><strong>'+sections[i]+'</strong>'+outlines[i]+'</a>').join('')+'</div>');return;
+ const cards = sectionOrder.map((id, position) =>
+   '<a class="card" href="' + route(r, id) + '"><strong>' + sections[id] + '</strong>' +
+   '<small>Section ' + (position + 1) + ' · ' + (completed.has(id) ? 'Completed' : 'Lesson and quiz') +
+   '</small><div>' + outlines[id] + '</div></a>'
+ ).join('');
+ const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes completed · '+history.length+' attempts'+(history.length?' · Best '+Math.max(...history.map(a=>a.score))+'/5':'')+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
+ main.insertAdjacentHTML('beforeend', '<h1>Your course</h1><div class="grid">' + cards + '</div>' + progress);
+ return;
  }
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
  if(s===0){
