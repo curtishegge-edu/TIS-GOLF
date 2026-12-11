@@ -1,5 +1,11 @@
 const identity=document.querySelector('#identity'),authButton=document.querySelector('#auth');
-identity.textContent='Guest · this browser';
+let accountUser=null;
+function updateIdentity(){
+ identity.textContent=accountUser?(accountUser.displayName||'Google account'):
+  locationState()[0]===null?'Joining as a guest? Stay on this page and choose a learning profile below.':'Learning as a guest';
+}
+updateIdentity();
+window.addEventListener('hashchange',updateIdentity);
 const guestSave=saveAttempt;
 async function connectAccount(){
  const base='https://www.gstatic.com/firebasejs/11.10.0/';
@@ -10,7 +16,7 @@ async function connectAccount(){
  authSdk.onAuthStateChanged(auth,user=>{
   unsubscribe();unsubscribe=()=>{};authButton.hidden=false;
   authButton.textContent=user?'Sign out':'Sign in with Google';
-  identity.textContent=user?(user.displayName||'Google account'):'Guest · this browser';
+  accountUser=user;updateIdentity();
   authButton.onclick=async()=>{
    try{if(user)await authSdk.signOut(auth);else await authSdk.signInWithPopup(auth,new authSdk.GoogleAuthProvider())}
    catch{statusLine.textContent='Sign-in change did not finish. Check the browser popup setting and try again.'}
