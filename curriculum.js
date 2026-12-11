@@ -38,11 +38,11 @@ const technique = [
 ];
 const referencesBySection=[[],['values','parents','rules'],['values','strategy'],['score'],['drills','practice','strategy','contact'],['junior','drills'],['rules','score','junior','parents'],['values','strategy','junior']];
 Object.assign(sources,{
- contact:['PGA of America · Ball-first contact and low-point drills','https://www.pga.com/story/pga-coach-shares-4-easy-golf-drills-to-improve-your-swing'],
+ contact:['Chris Ryan · Two drills for iron contact','https://www.youtube.com/watch?v=20jnKYDPSDU'],
  values:['First Tee · School programme outcomes','https://firsttee.org/wp-content/uploads/2016/07/HealthyHabits-CoreValues-GolfSkillsOutcomes.pdf'],
  parents:['First Tee · Parent guide','https://firsttee.org/wp-content/uploads/2025/01/2024-Parents-Guide-Final.pdf'],
- drills:['PGA of America · Driving, chipping and putting drills','https://www.pga.com/story/3-fun-drills-to-dial-in-your-driving-chipping-and-putting'],
- practice:['Carolinas PGA · Skill practice stations','https://carolinas.pga.com/news/elite-level-training-kevin-britt-pga/']
+ drills:['Chris Ryan · Putting touch and distance control','https://www.youtube.com/watch?v=J94fCZ3k39g'],
+ practice:['The Golf Doctor · Coin and towel chipping drills','https://www.youtube.com/watch?v=Q0wD32CZUfM']
 });
 
 const workshops = [

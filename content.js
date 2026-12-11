@@ -6,8 +6,8 @@ const sources = {
  score:['The R&A · Rule 3','https://www.randa.org/rog/the-rules-of-golf/rule-3'],
  history:['National Library of Scotland · Early golf','https://www.nls.uk/collections/stories/sports-and-recreation/early-moments-in-scottish-golf/'],
  articles:['USGA · The 1744 articles','https://www.usga.org/rules-hub/rules-modernization/text/a-brief-history-1744-to-present.html'],
- junior:['PGA of America · Junior coaching','https://www.pga.com/pga-coaching-center-at-pga-frisco/golf-programs/junior-golfers'],
- strategy:['PGA of America · Course management','https://www.pga.com/story/3-easy-course-management-tips-that-will-change-your-golf-game']
+ junior:['Golfway · Junior golf skills games','https://www.youtube.com/watch?v=jejKo5uCa94'],
+ strategy:['Titleist · Course management and shot strategy','https://www.youtube.com/watch?v=k8sqrPDJg6c']
 };
 const lessons = [
 ['Lead six beginners through a mini-hole so each can show where to start, when to play and how to count.',

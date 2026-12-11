@@ -5,8 +5,8 @@ outlines.push('Warm up for the first tee, build strength and balance, and get co
 const sectionOrder = [0, 1, 2, 3, 4, 5, fitnessId, 6, 7];
 
 Object.assign(sources, {
-  golfFitness: ['PGA of America · Golf fitness for kids', 'https://www.pga.com/story/a-parents-guide-golf-fitness-for-kids'],
-  warmup: ['PGA of America · Warming up before a round', 'https://www.pga.com/story/five-steps-to-warm-up-before-your-round'],
+  golfFitness: ['Junior golf · Follow-along warm-up','https://www.youtube.com/watch?v=uh08uV87ARU'],
+  warmup: ['Golf warm-up for juniors · Movement routine','https://www.youtube.com/watch?v=g3DnfZt-iLI'],
   juniorStrength: ['American Academy of Pediatrics · Strength training for young people', 'https://www.healthychildren.org/English/healthy-living/sports/Pages/Strength-Training.aspx']
 });
 referencesBySection[fitnessId] = ['golfFitness', 'warmup', 'juniorStrength'];
