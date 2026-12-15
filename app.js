@@ -17,17 +17,17 @@ const links=keys=>keys.map(k=>'<a href="'+sources[k][1]+'">'+sources[k][0]+'</a>
 function render(){
  const [r,s,key]=locationState();
  if(r===null){ main.innerHTML='<section class="course-intro"><img class="team-mark" src="golf-team.webp" alt="TIS Golf team"><div><h1>TIS Golf Training Course</h1><p>Welcome to TIS Golf. If you’re picking up a club for the first time, we’ll walk you through your first practice and your first hole. If you already play, you’ll find drills to sharpen your shots and learn how to choose a club and target under pressure. Coaches can plan team practices, and parents can learn what to expect when their child steps onto the first tee.</p><div class="athletics-credit"><img src="tigers-athletics.webp" alt=""><span>Part of TIS Tigers Athletics</span></div></div></section><h2>Who are you learning as?</h2><div class="grid">'+roles.map((name,i)=>'<a class="card" href="'+route(i)+'"><strong>'+name+'</strong><small>'+['Plan a practice and give feedback','Learn your first shots','Build consistency','Make competitive decisions','Support your junior golfer'][i]+'</small></a>').join('')+'</div>';return; }
- const history=attempts.filter(a=>a.profile===r).sort((a,b)=>b.time-a.time);
+ const history=attempts.filter(a=>a.profile===r && quizBank[a.section]).sort((a,b)=>b.time-a.time);
  const completed=new Set(history.map(a=>a.section));
  main.innerHTML='<div class="bar"><a href="'+(s===null?'#':route(r))+'">'+(s===null?'All profiles':'← Course sections')+'</a><label>Learning as <select id="profile">'+roles.map((x,i)=>'<option value="'+i+'" '+(i===r?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
  main.querySelector('#profile').onchange=e=>location.hash=route(e.target.value,s===null?undefined:s,key);
  if(s===null){
  const cards = sectionOrder.map((id, position) =>
    '<a class="card" href="' + route(r, id) + '"><strong>' + sections[id] + '</strong>' +
-   '<small>Section ' + (position + 1) + ' · ' + (completed.has(id) ? 'Latest quiz '+history.find(a=>a.section===id).score+'/5' : 'Lesson and quiz') +
+   '<small>Section ' + (position + 1) + ' · ' + (id===testId ? 'Practical assessment · 100 points' : completed.has(id) ? 'Latest quiz '+history.find(a=>a.section===id).score+'/5' : 'Lesson and quiz') +
    '</small><div>' + outlines[id] + '</div></a>'
  ).join('');
- const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+sections.length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+sections.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
+ const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+quizBank.length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+quizBank.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
  main.insertAdjacentHTML('beforeend', '<h1>Your course</h1>'+fieldLink(r,destinations[r],starts[r])+'<h2>What are you practising today?</h2><nav class="field-links"><a class="card" href="'+route(r,2)+'">Mental game</a>'+skillSlugs.map((key,i)=>fieldLink(r,key,technique[i][0])).join('')+ '<a class="card" href="'+route(r,testId)+'">Golf Skills Test</a></nav><h2>Course sections</h2><div class="grid">' + cards + '</div>' + progress+'<article><h2>My practice</h2><ul id="journal"></ul></article>');drawJournal(document.querySelector('#journal'),r);
  return;
  }
@@ -40,7 +40,7 @@ function render(){
  const l=lessons[r];
  main.insertAdjacentHTML('beforeend','<p class="lead">'+l[0]+'</p>'+opening+'<details><summary>A short history of golf</summary><p>A Scottish law from 1457 gives us an early written record of golf. In 1744 golfers in Leith recorded 13 articles for competition. Today players use the Rules of Golf published by The R&amp;A and USGA.</p></details><h2>Your lesson</h2><p>'+l[1]+'</p><h3>At school practice</h3><p>'+l[2]+'</p><article><h3>'+l[3]+'</h3><p>'+l[4]+'</p></article><p>'+links(['rules','score','history','articles',r===2||r===3?'strategy':'junior'])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  } else if(s===testId){
-  main.insertAdjacentHTML('beforeend',skillsTest(r)+'<h2>Check your understanding</h2><p>Complete this quiz before or after practice. Your field score goes on paper.</p><div id="quiz"></div>');
+  main.insertAdjacentHTML('beforeend',skillsTest(r));
  } else {
  const lesson=workshops[s][r];
  const resource=s===6?'<article>'+paragraph(...resourceCards[r])+'</article>':'';
@@ -52,7 +52,7 @@ function render(){
  '<article>'+paragraph('Try it at your next session',lesson.activity)+'</article><p>'+links(referencesBySection[s])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
  }
  if(s===fitnessId)document.querySelector('#quiz').previousElementSibling.previousElementSibling.insertAdjacentHTML('beforebegin',warmup);
- showQuiz(r,s);
+ if(quizBank[s])showQuiz(r,s);
  const next=sectionOrder[sectionOrder.indexOf(s)+1];
  if(next!==undefined)main.insertAdjacentHTML('beforeend','<p><a class="link" href="'+route(r,next)+'">Next · '+sections[next]+' →</a></p>');
 }
