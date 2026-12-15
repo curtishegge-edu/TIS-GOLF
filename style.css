@@ -60,14 +60,16 @@ main:has(.test-pack) .link{display:inline-block}
 @media print{
  body:has(.test-pack) :is(header,footer),main:has(.test-pack)>:not(.test-pack){display:none}
  body:has(.test-pack) main{padding:0;min-height:0}
- .test-sheet{margin:0;font:11pt/1.35 Arial,sans-serif}
- .test-sheet+.test-sheet{break-before:page}
- .test-sheet h2{font-size:21pt;border-top:4pt solid #be262e;padding-top:8pt;margin:0 0 10pt}
- .test-sheet h3{font-size:13pt;margin:10pt 0 4pt}
- .test-sheet p{margin:7pt 0}
+ .test-sheet{margin:0;font:10.5pt/1.24 Arial,sans-serif;color:black}
+ .test-sheet h2{font-size:21pt;border-top:4pt solid #be262e;padding-top:6pt;margin:0}
+ .test-sheet h3{font-size:12pt;margin:10pt 0 4pt;color:#ae202a}
+ .test-sheet p{margin:5pt 0;font:inherit}
  .test-sheet table{font-size:10pt}
- .test-sheet th,.test-sheet td{padding:5pt}
- .test-sheet thead{color:black;background:white}
- .paper-grid td{height:26pt}
- .paper-grid th:nth-child(n+3):nth-child(-n+7){width:7%}
+ .test-sheet th,.test-sheet td{padding:3pt;vertical-align:middle}
+ .test-sheet thead{color:black;background:#eee}
+ .paper-grid td{height:22pt}
+ .paper-grid th:not(:first-child),.paper-grid td{text-align:center;width:11%}
+ .paper-grid td:last-child{width:15%}
+ .test-sheet .totals{font-weight:bold;text-align:right}
 }
+@media screen and (max-width:740px){.paper-grid{min-width:0;font-size:.75rem}.paper-grid td,.paper-grid th{padding:.2rem;min-width:0}.paper-grid th:first-child{width:28%}}

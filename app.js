@@ -24,7 +24,7 @@ function render(){
  if(s===null){
  const cards = sectionOrder.map((id, position) =>
    '<a class="card" href="' + route(r, id) + '"><strong>' + sections[id] + '</strong>' +
-   '<small>Section ' + (position + 1) + ' · ' + (id===testId ? 'Practical assessment · 100 points' : completed.has(id) ? 'Latest quiz '+history.find(a=>a.section===id).score+'/5' : 'Lesson and quiz') +
+   '<small>Section ' + (position + 1) + ' · ' + (id===testId ? 'Practical assessment · 60 points per player' : completed.has(id) ? 'Latest quiz '+history.find(a=>a.section===id).score+'/5' : 'Lesson and quiz') +
    '</small><div>' + outlines[id] + '</div></a>'
  ).join('');
  const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+quizBank.length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+quizBank.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
