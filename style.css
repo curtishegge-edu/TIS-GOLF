@@ -4,7 +4,7 @@ header{background:white;color:#202020;border-top:6px solid #c1282e;border-bottom
 header .school-name{width:min(220px,72vw);height:auto}
 header>div{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-size:.92rem;overflow-wrap:anywhere}
 #identity{max-width:44ch}
-header .brand{order:3;display:flex;align-items:center;justify-content:center;width:100%;border-top:1px solid #ddd;padding-top:.1em;gap:.18em;font-size:min(16.9vw,180px);line-height:1;white-space:nowrap;text-decoration:none;color:#be262e}
+header .brand{order:3;display:flex;align-items:center;justify-content:center;width:100%;border-top:1px solid #ddd;padding-top:.1em;gap:.18em;font-size:min(8.45vw,90px);line-height:1;white-space:nowrap;text-decoration:none;color:#be262e}
 header .brand img{width:1em;height:auto}
 header .brand strong{font-weight:800;letter-spacing:-.025em}
 @media(max-width:920px){header{gap:.7rem}header>div{width:100%;justify-content:space-between}#identity{flex:1 1 210px}}
