@@ -55,20 +55,13 @@ function render(){
  if(next!==undefined)main.insertAdjacentHTML('beforeend','<p><a class="link" href="'+route(r,next)+'">Next · '+sections[next]+' →</a></p>');
 }
 function sectionQuestions(role,section){
- if(section===0)return quizzes[role];
- const cases=workshops[section][role].cases;
- return cases.map(([scene,correct,explanation],i)=>{
-   const alternatives=[...quizAlternatives[section][role][i]];
-   const answerIndex=(section+role+i)%4;
-   alternatives.splice(answerIndex,0,correct);
-   return [scene,alternatives,answerIndex,explanation];
- });
+ return quizBank[section][role];
 }
 function showQuiz(r,s){
  const key=r+'/'+s;
  const root=document.querySelector('#quiz'),q=sectionQuestions(r,s),result=sessionResults.get(key);
  if(result){
- root.innerHTML='<h3>Score · '+result.score+'/5</h3>'+q.map(([question,choices,correct,why],i)=>'<p><strong>'+question+'</strong><br>Your answer: '+choices[result.answers[i]]+'<br>Correct answer: '+choices[correct]+'. '+why+'</p>').join('')+'<button>Retry quiz</button>';
+ root.innerHTML='<h3>Score · '+result.score+'/5</h3>'+q.map(([question,choices,correct,why],i)=>'<p><strong>'+question+'</strong><br>Your answer: '+choices[result.answers[i]]+'<br>Correct answer: '+choices[correct]+'<br>'+why+'</p>').join('')+'<button>Retry quiz</button>';
  root.querySelector('button').onclick=()=>{sessionResults.delete(key);drafts.delete(key);showQuiz(r,s);root.querySelector('input').focus()};return;
  }
  const picks=drafts.get(key)||[];

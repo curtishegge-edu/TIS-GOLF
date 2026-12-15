@@ -15,7 +15,7 @@ const lessons = [
 'Six students arrive, including two first-timers. Assign a player, a counter behind the line and an observer who explains the start and finish. Rotate all six through the jobs. Only the player holds the putter. If anyone enters early, pause play and rehearse the release signal.',
 'Play, Count, Explain','Watch one thing per turn. If a student forgets to count the tap-in, say, “Play it again and say the number as the ball drops.” Success means all six wait for the signal, begin at the marker and count their final stroke. Give another turn to anyone who misses a step.'],
 ['Play a mini-hole from start to finish and report your own score.',
-'A putter is the club you use to roll the ball. A putt is the shot. Find the start marker and the cup. Wait for the coach’s signal, then roll the ball towards the cup. Continue from where it stops. Count aloud until the ball drops. Even a tap-in counts as one stroke.',
+'A putter is the club you use to roll the ball. A putt is the shot. On a golf course you start each hole in the teeing area. On our practice green, find the start marker and the cup. Wait for the coach’s signal, then roll the ball towards the cup. Continue from where it stops. Count aloud until the ball drops. Even a tap-in counts as one stroke.',
 'Your first putt rolls past the cup. Walk to the ball when the lane is clear. If your next putt drops, call “two.”',
 'Call Your Score','Play from three starting spots, beginning one putter-length away. Your partner counts silently while you call your score. Swap after each hole. Earn a point whenever your count matches your partner’s. Aim for three counting points.'],
 ['Look over three holes and choose one shot that’s worth practising next.',
@@ -31,39 +31,6 @@ const lessons = [
 'Your child says, “Everyone was better than me.” Try, “That sounds like a tough first day. What was it like playing with your partner?” Give them time if they would prefer a quiet ride.',
 'Before and after the first practice','Have your child explain where to meet and what to bring. If you’re unsure about equipment, check the coach’s message together. Afterwards ask, “Which game would you play again?” Success means they know the arrival plan and can choose whether to share a moment.']
 ];
-// Each question has four choices, the correct zero-based index and feedback.
-const quizzes = [
-[
-['What should students watch in the demonstration?',['Grip, stance and finish','Start, stroke count and finish','Speed, slope and break','Score, ranking and time'],1,'They’ll need to know where to start, how to keep score and when they’ve finished the hole.'],
-['A student enters the lane early. What comes first?',['Ask the counter to watch','Move the marker','Finish the turn','Pause and clear the lane'],3,'The lane must be clear before play resumes.'],
-['A player forgets to count a tap-in. What do you say?',['Say the number as the ball drops','Try fewer putts','Watch the fastest player','Move closer'],0,'Saying “three” as the tap-in drops helps the player remember that last stroke.'],
-['How can you tell a beginner is ready to play the hole on their own?',['Ask whether it was clear','Repeat the word tee','Point to the start and explain the finish','Name a favourite club'],2,'The student demonstrates understanding independently.'],
-['What would you want to see before moving the group on?',['Everyone holes in two','Everyone waits, starts correctly and counts the final stroke','The group agrees on the lowest score','The leader demonstrates twice'],1,'The target covers safe turns, the start and counting.']
-],[
-['What is the marked start of a hole?',['Putting green','Cup','Teeing area','Putting lane'],2,'The teeing area is the start.'],
-['Your putt goes past. Where do you play next?',['Where it stopped','Start marker','Edge of the cup','Beside your partner'],0,'Continue from the ball’s new position.'],
-['Your first putt goes past the hole. Your second stops on the lip. You tap in. What did you score?',['One','Two','Four','Three'],3,'Two putts left you on the lip. The tap-in was your third stroke.'],
-['Your partner is collecting a ball. What do you do?',['Change angle','Wait for a clear lane and signal','Start closer','Play behind the marker'],1,'A clear lane and the signal start your turn.'],
-['Four putts, correctly counted. What do you earn?',['Four game points','A replay','One counting point','A move back'],2,'The game awards a point for accurate counting.']
-],[
-['Which note suggests a clear practice task?',['First putt two metres short','Putting felt awkward','Difficult green','Need a lower score'],0,'It identifies shot, direction and size of miss.'],
-['You leave two long putts well short. What would you practise next?',['Tee height','Recovery shots','Distance control on long putts','Tap-ins'],2,'Both putts came up short, so start by working on pace.'],
-['Three different misses appear once each. What next?',['Train the most frustrating','Collect three more observations','Train all as putting errors','Use the highest score alone'],1,'More observations can reveal a repeat.'],
-['Three of six finish in the zone. Which meets the next target?',['Two from closer','Three from the same spot','Three from farther','Four from the same spot'],3,'One more ball reached the same zone.'],
-['Why repeat the same setup?',['Guarantee improvement','Avoid breaking putts','Compare the same task','Set an official score'],2,'Keeping distance and zone fixed makes sets comparable.']
-],[
-['In stroke play, which line gave you the better average score?',['Direct for its threes','Wide at 4.0','Direct for zero fives','Wide because four always wins'],1,'4.0 is lower than 4.2.'],
-['You must beat four outright. Which comparison counts?',['Eight fours versus three','Zero sixes versus three','Four threes versus one','4.2 versus 4.0'],2,'Only the threes beat four.'],
-['Opponent makes four. How do your five and six compare in match play?',['Both lose the hole','Six loses two holes','Five ties','Both add a penalty'],0,'Both outcomes lose this hole.'],
-['A tie sends you to extra holes. What else matters when you’re deciding which line to take?',['Which practice round came first','Ball number','Longest drive','Chance of winning extra holes'],3,'That chance gives the tied outcome its value.'],
-['You choose wide for its average and score five. What follows?',['Direct was definitely better','The result fits the observed range','The averages are equal','Wide can never meet the goal'],1,'You also made a five taking the wider line in practice.']
-],[
-['Your child reached the green. Where are they?',['Meeting point','Starting markers','Practice bay','Closely cut area around the cup'],3,'The green surrounds the cup.'],
-['You’re unsure whether clubs are provided for practice. Who can confirm?',['Borrow a full set immediately','Confirm with the coach','Assume a putter is required','Use another school’s list'],1,'The organiser knows the session arrangements.'],
-['Which question invites reflection?',['Which game would you play again?','Who scored lowest?','Who beat you?','Did you fix your swing?'],0,'Your child can choose the experience to discuss.'],
-['Where should you watch at an unfamiliar range?',['Beside the ball','Closest empty bay','Where the venue or coach directs','Where the target is clearest'],2,'The venue and session determine the viewing area.'],
-['Your child wants quiet on the way home. What fits?',['Compare scores','Review each miss','Ask for a technical improvement','Leave the invitation open'],3,'Giving them time keeps the invitation low-pressure.']
-]];
 const skills = [
 ['Mental game','Demonstrate a missed putt, breathe, step back and name your next target. Partners watch for the reset. Ask “What are you aiming at now?”','Call a target before three shots. Earn one point each time you remember.','After a miss, step back and pick your next target. Ask a partner if you remembered on four of your next five shots.','Draw a match situation. Tell your partner where you’re aiming and which side gives you room to miss. After the shot, decide whether you’d pick that line again.','Ask your child which cue helps them reset. Let them demonstrate it.'],
 ['Putting','Use three separate lanes for six students in pairs. Observers call short, in or long. After three short finishes, ask for enough pace to reach the front of the zone.','Park two of three putts inside a large zone.','Measure the distance left from three starts. Try to reduce the middle result on set two.','Play six long putts and hole out. Pick a finish zone before each and count three-putts.','Mark a target and let your child choose the distance for a five-minute game.'],

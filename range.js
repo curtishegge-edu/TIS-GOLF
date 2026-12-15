@@ -44,11 +44,3 @@ function rotation(group,bays){
  for(let p=0;p<group;p++)lanes[p%lanes.length].push(String.fromCharCode(65+p));
  return lanes.map((team,i)=>'Bay '+(i+1)+': '+team.map((p,j)=>p+' '+(['hits','observes start direction','records the finish'][j]||'waits')).join(', ')).join('. ')+'. Waiting players stay behind the safety line. After three balls, the hitter moves to the back of the order and the next player hits. In a solo bay the hitter records their own result.';
 }
-
-quizAlternatives[fitnessId][0]=[
- ['Start by measuring each player’s usual driver carry','Give a grip demonstration while the group stays seated','Begin with a putting score to establish a baseline'],
- ['Have the player widen their stance to match your finish','Keep the turn size and slow the count','Move their feet closer and repeat the demonstration'],
- ['Add two repetitions and compare the final landing','Check standing balance before observing another squat','Practise only the standing phase for this set'],
- ['Record the repetition and discuss it at the next rotation','Switch the student to a different loaded exercise','Ask the partner to compare technique first'],
- ['Keep the full route and change teeing distance','Keep the distance and remove scoring','Offer a lighter bag while keeping all eighteen holes']
-];
