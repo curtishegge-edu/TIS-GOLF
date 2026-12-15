@@ -10,7 +10,7 @@ let attempts=guest, saveAttempt=async record=>{
 const sessionResults=new Map(), drafts=new Map();
 const route=(r,s,key)=>'#/'+r+(s===undefined?'':'/'+s)+(key?'/'+key:'');
 function locationState(){
-  const match=location.hash.match(/^#\/([0-4])(?:\/([0-9]))?(?:\/([a-z-]+))?$/);
+  const match=location.hash.match(/^#\/([0-4])(?:\/(10|[0-9]))?(?:\/([a-z-]+))?$/);
   return match?[Number(match[1]),match[2]===undefined?null:Number(match[2]),match[3]]:[null,null];
 }
 const links=keys=>keys.map(k=>'<a href="'+sources[k][1]+'">'+sources[k][0]+'</a>').join(' · ');
@@ -27,7 +27,7 @@ function render(){
    '<small>Section ' + (position + 1) + ' · ' + (id===testId ? 'Practical assessment · 60 points per player' : completed.has(id) ? 'Latest quiz '+history.find(a=>a.section===id).score+'/5' : 'Lesson and quiz') +
    '</small><div>' + outlines[id] + '</div></a>'
  ).join('');
- const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+quizBank.length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+quizBank.length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
+ const progress = '<article><strong>Quiz progress</strong><p>'+completed.size+' of '+quizBank.filter(Boolean).length+' quizzes submitted · '+history.length+' attempts'+'</p><progress max="'+quizBank.filter(Boolean).length+'" value="'+completed.size+'"></progress>'+ (history.length?'<details><summary>Attempt history</summary>'+history.map(a=>'<p>'+sections[a.section]+' · '+a.score+'/5 · '+new Date(a.time).toLocaleString()+'</p>').join('')+'</details>':'')+'</article>';
  main.insertAdjacentHTML('beforeend', '<h1>Your course</h1>'+fieldLink(r,destinations[r],starts[r])+'<h2>What are you practising today?</h2><nav class="field-links"><a class="card" href="'+route(r,2)+'">Mental game</a>'+skillSlugs.map((key,i)=>fieldLink(r,key,technique[i][0])).join('')+ '<a class="card" href="'+route(r,testId)+'">Golf Skills Test</a></nav><h2>Course sections</h2><div class="grid">' + cards + '</div>' + progress+'<article><h2>My practice</h2><ul id="journal"></ul></article>');drawJournal(document.querySelector('#journal'),r);
  return;
  }
@@ -35,10 +35,12 @@ function render(){
  main.insertAdjacentHTML('beforeend','<h1>'+sections[s]+'</h1>');
  main.insertAdjacentHTML('beforeend',fieldMenu(r,s));
  const paragraph=(title,body)=>'<h3>'+title+'</h3><p>'+body+'</p>';
- const opening=s===testId?"":paragraph(...profileReadings[s][r]);
+ const opening=s===testId||s===etiquetteId?"":paragraph(...profileReadings[s][r]);
  if(s===0){
  const l=lessons[r];
  main.insertAdjacentHTML('beforeend','<p class="lead">'+l[0]+'</p>'+opening+'<details><summary>A short history of golf</summary><p>A Scottish law from 1457 gives us an early written record of golf. In 1744 golfers in Leith recorded 13 articles for competition. Today players use the Rules of Golf published by The R&amp;A and USGA.</p></details><h2>Your lesson</h2><p>'+l[1]+'</p><h3>At school practice</h3><p>'+l[2]+'</p><article><h3>'+l[3]+'</h3><p>'+l[4]+'</p></article><p>'+links(['rules','score','history','articles',r===2||r===3?'strategy':'junior'])+'</p><h2>Check your understanding</h2><p>Choose the best answer for each question or situation.</p><div id="quiz"></div>');
+ } else if(s===etiquetteId){
+  main.insertAdjacentHTML('beforeend',etiquettePage(r));
  } else if(s===testId){
   main.insertAdjacentHTML('beforeend',skillsTest(r));
  } else {

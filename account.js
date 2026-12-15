@@ -24,7 +24,12 @@ async function connectAccount(){
   cloudPractice=[];sendPractice=null;practiceOwner=user?user.uid:'guest';attempts=user?[]:guest;saveAttempt=guestSave;resetAccountView();
   if(!user)return;
   const epoch=accountEpoch,collection=dbSdk.collection(db,'learners',user.uid,'attempts');
-  saveAttempt=record=>dbSdk.setDoc(dbSdk.doc(collection,record.id),record);
+  // Firestore accepts quiz slots 0–9. The practical test has no quiz.
+  // Namespace slot 9 so older records never count towards etiquette.
+  saveAttempt=record=>{
+   const row=record.section===etiquetteId?{...record,section:9,id:'etiquette-'+record.id}:record;
+   return dbSdk.setDoc(dbSdk.doc(collection,row.id),row);
+  };
   const records=dbSdk.collection(db,'learners',user.uid,'practice');
   sendPractice=row=>dbSdk.setDoc(dbSdk.doc(records,row.id),row);
   const stopPractice=dbSdk.onSnapshot(records,snapshot=>{
@@ -33,7 +38,10 @@ async function connectAccount(){
   },()=>{if(epoch===accountEpoch)statusLine.textContent='Practice history is available on this device. Cloud practice sync is unavailable.'});
   const stopQuiz=dbSdk.onSnapshot(collection,snapshot=>{
    if(epoch!==accountEpoch)return;
-   attempts=snapshot.docs.map(d=>d.data());
+   attempts=snapshot.docs.map(d=>{
+    const row=d.data();
+    return row.section===9 && d.id.startsWith('etiquette-')?{...row,section:etiquetteId}:row;
+   });
    if(locationState()[1]===null)render();
   },()=>{if(epoch===accountEpoch)statusLine.textContent='Cloud history could not load. Check your connection or contact the course administrator.'});
   unsubscribe=()=>{stopPractice();stopQuiz()};
