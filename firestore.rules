@@ -19,7 +19,7 @@ service cloud.firestore {
      && request.resource.data.keys().hasOnly(['id','profile','section','score','time','answers'])
      && request.resource.data.id == attempt
      && request.resource.data.profile is int && request.resource.data.profile in [0,1,2,3,4]
-     && request.resource.data.section is int && request.resource.data.section in [0,1,2,3,4,5,6,7,8]
+     && request.resource.data.section is int && request.resource.data.section in [0,1,2,3,4,5,6,7,8,9]
      && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 5
      && request.resource.data.time is int
      && request.resource.data.answers is list && request.resource.data.answers.size() == 5
