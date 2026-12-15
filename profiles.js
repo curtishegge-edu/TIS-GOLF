@@ -120,7 +120,7 @@ const profileReadings = [
     ],
     [
       "Make a personal best mean something",
-      "Set the start at six metres and give yourself six balls. Choose a finish zone you can mark again next week. Record the number inside and whether the others finished short or long. If the second set is easier because you moved two metres closer, write it down as a new game with its own score to beat."
+      "Set the start at seven yards and give yourself six balls. Choose a finish zone you can mark again next week. Record the number inside and whether the others finished short or long. If the second set is easier because you moved two yards closer, write it down as a new game with its own score to beat."
     ],
     [
       "Practise the putt that counts",
@@ -142,7 +142,7 @@ const profileReadings = [
     ],
     [
       "Write notes a teammate can use",
-      "“Good putting day” feels encouraging but is hard to repeat. Try “Six putts from six metres, four stopped within a metre, both misses long.” Write down the slope too. If you change greens next week, that detail may help explain a different result. Use official rules when your question concerns the scorecard."
+      "“Good putting day” feels encouraging but is hard to repeat. Try “Six putts from seven yards, four stopped within a yard, both misses long.” Write down the slope too. If you change greens next week, that detail may help explain a different result. Use official rules when your question concerns the scorecard."
     ],
     [
       "Put the right information on your yardage notes",
@@ -203,7 +203,7 @@ const shotInstruction = [
   [
     "On a flat part of the practice green, set a gate just wider than the ball about a putter-head ahead. Watch three putts. If they miss the gate, check where the putter face points at address and try again. If they clear it but finish short, leave the aim alone and ask for enough pace to reach the far edge of a marked zone. Compare the next three.",
     "Start at one putter-length on flat grass. Point the flat face of the putter where you want the ball to start. Make a small stroke and watch where it rolls. Try three balls. If all three stop short, try a slightly longer stroke. Move back a step when you hole two out of three.",
-    "From six metres, track start line and finish distance separately. Putt through a wide starting gate to a one-metre finish zone. A ball through the gate that stops two metres short tells you to work on pace. Repeat six putts and try to get one more inside the zone.",
+    "From seven yards, track start line and finish distance separately. Putt through a wide starting gate to a one-yard finish zone. A ball through the gate that stops two yards short tells you to work on pace. Repeat six putts and try to get one more inside the zone.",
     "Pick six breaking putts, including a downhill one. Walk to the low side to see the return putt you might leave. Declare your start line and intended pace, then hole out one ball from each spot. Count total strokes and three-putts. Replay the costliest leave with a different pace and read.",
     "A long putt that stops close can be the best stroke your child makes all day. Watch where the next putt starts: is it a comfortable tap-in? At home, put down a towel and let your child teach you a distance game. You can take part by rolling the ball."
   ],
@@ -240,7 +240,7 @@ const shotInstruction = [
 const resourceCards = [
   [
     "Practice station planner",
-    "Group size and jobs · Hitting area and waiting line · Demonstration cue · What the observer watches · When to rotate. Example: three pairs, three lanes, three putts each. Watch the first metre of roll."
+    "Group size and jobs · Hitting area and waiting line · Demonstration cue · What the observer watches · When to rotate. Example: three pairs, three lanes, three putts each. Watch the first yard of roll."
   ],
   [
     "My first round",
@@ -248,7 +248,7 @@ const resourceCards = [
   ],
   [
     "My practice log",
-    "Club / start distance / target / attempts / successes / usual miss. Example: 7-iron, 100-metre carry band, six balls, four in the band, both misses short. Keep first-bounce distance separate from distance after rollout."
+    "Club / start distance / target / attempts / successes / usual miss. Example: 7-iron, 109-yard carry band, six balls, four in the band, both misses short. Keep first-bounce distance separate from distance after rollout."
   ],
   [
     "My tournament notes",
